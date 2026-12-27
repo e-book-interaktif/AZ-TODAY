@@ -1,0 +1,3995 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZ-TODAY — Pelacak Ibadah, Olahraga &amp; Belajar</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS (Nuansa Biru Muda Tenang, Bersih & Responsif)
+       ===================================================================== */
+    :root {
+      --bg-top: #f2f8ff;
+      --bg-bottom: #e8f3ff;
+      --card-bg: #ffffff;
+      --card-tint: #f5faff;
+      --card-done: #ebf6ff;
+      --tint-soft: #e0f2fe;
+      --tint-strong: #bae6fd;
+
+      --border: #d5e7fb;
+      --border-strong: #7dd3fc;
+
+      --accent: #0284c7;
+      --accent-light: #0ea5e9;
+      --accent-soft: #3b9eff;
+
+      --text-main: #0f2942;
+      --text-muted: #4a6b8a;
+      --text-subtle: #6b88a2;
+
+      --success-bg: #ccfbf1;
+      --success-border: #5eead4;
+      --success-text: #0d9488;
+
+      --danger-bg: #FEE2E2;
+      --danger-border: #FCA5A5;
+      --danger-text: #B91C1C;
+
+      --shadow-sm: 0 2px 10px rgba(2, 132, 199, 0.06);
+      --shadow-md: 0 10px 28px rgba(2, 132, 199, 0.10);
+      --shadow-lg: 0 20px 45px rgba(15, 41, 66, 0.15);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --ease: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2.5px solid var(--accent-light);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 14px 56px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 24px 26px 68px; }
+    }
+
+    .is-hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =====================================================================
+       HEADER UTAMA
+       ===================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F5FAFF 58%, #E0F2FE 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .app-header { padding: 20px 24px; }
+    }
+
+    .header-ornament {
+      position: absolute;
+      top: -18px;
+      right: -12px;
+      width: 220px;
+      height: 160px;
+      opacity: 0.28;
+      color: var(--accent-soft);
+      pointer-events: none;
+    }
+
+    .header-row-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .header-row-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pills {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all var(--ease);
+    }
+
+    .nav-pill:hover {
+      color: var(--accent);
+      background: var(--bg-top);
+    }
+
+    .nav-pill.is-active {
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.24);
+    }
+
+    .header-row-bottom {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .header-row-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .date-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .date-label-badge {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 10px;
+    }
+
+    .save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color var(--ease);
+    }
+
+    .save-badge.is-saving { color: var(--accent); }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    }
+
+    /* =====================================================================
+       TOMBOL, INPUT & BADGE UMUM
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--tint-soft);
+      border-color: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-soft {
+      background: var(--tint-soft);
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .btn-soft:hover {
+      background: var(--tint-strong);
+      color: var(--text-main);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .btn-danger:hover {
+      background: #FECACA;
+      color: #991B1B;
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all var(--ease);
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--tint-soft);
+      border-color: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .mini-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--ease);
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--tint-soft);
+      color: var(--accent);
+      border-color: var(--border);
+    }
+
+    .mini-icon-btn.is-delete:hover {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      margin-top: 3px;
+    }
+
+    .input,
+    .select,
+    .textarea,
+    .date-input,
+    .time-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.87rem;
+      transition: border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .date-input {
+      width: auto;
+      height: 36px;
+      padding: 0 9px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .time-input {
+      width: auto;
+      min-width: 108px;
+      height: 34px;
+      padding: 0 8px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input::placeholder,
+    .textarea::placeholder { color: #8BA4BC; }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus,
+    .date-input:focus,
+    .time-input:focus {
+      outline: none;
+      border-color: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 88px;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--tint-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .badge-muted {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+      color: #475569;
+    }
+
+    /* =====================================================================
+       KARTU & RINGKASAN PROGRES
+       ===================================================================== */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 20px; }
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--tint-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-sub {
+      margin: 1px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .summary-grid {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .kpi-mini {
+      background: var(--bg-top);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .kpi-mini-label {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-mini-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 1px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--bg-top);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-soft) 0%, var(--accent-light) 55%, var(--accent) 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =====================================================================
+       KARTU PREVIEW OLAHRAGA (KLIK -> HALAMAN OLAHRAGA)
+       ===================================================================== */
+    .sport-preview-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 60%, #E0F2FE 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+    }
+
+    .sport-preview-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.16);
+    }
+
+    .sport-preview-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .sport-preview-items {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sport-mini-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sport-mini-box.is-done {
+      background: var(--card-done);
+      border-color: var(--accent-light);
+    }
+
+    .sport-mini-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sport-mini-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .sport-mini-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .sport-preview-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       GRID MENU CEPAT 2 KARTU (OLAHRAGA & BELAJAR)
+       ===================================================================== */
+    .quick-nav-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .quick-nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .summary-card-full {
+      margin-bottom: 16px;
+    }
+
+    .kpi-mini-clickable {
+      cursor: pointer;
+      transition: transform var(--ease), border-color var(--ease), background var(--ease);
+    }
+
+    .kpi-mini-clickable:hover {
+      border-color: var(--accent-light);
+      background: var(--tint-soft);
+      transform: translateY(-1px);
+    }
+
+    .religi-moved-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--bg-top);
+      border: 1px dashed var(--border-strong);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: all var(--ease);
+    }
+
+    .religi-moved-link:hover {
+      background: var(--tint-soft);
+      border-color: var(--accent);
+    }
+
+    /* Chip saran ilmu yang pernah diketik */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--ease);
+    }
+
+    .chip-btn:hover {
+      background: var(--tint-soft);
+      border-color: var(--accent);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .bar-dual-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      height: 105px;
+      padding: 0 3px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .bar-dual {
+      width: 44%;
+      max-width: 16px;
+      border-radius: 5px 5px 0 0;
+      transition: height 0.35s ease;
+    }
+
+    .bar-agama { background: linear-gradient(180deg, #3b9eff 0%, #0284c7 100%); }
+    .bar-umum { background: linear-gradient(180deg, #5eead4 0%, #0d9488 100%); }
+
+    /* =====================================================================
+       LAYOUT BERANDA 2 KOLOM
+       ===================================================================== */
+    .beranda-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 960px) {
+      .beranda-grid {
+        grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =====================================================================
+       CHECKBOX KUSTOM
+       ===================================================================== */
+    .check-label {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.35;
+    }
+
+    .check-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      border: 2px solid #93C5FD;
+      background: #FFFFFF;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.16s ease;
+    }
+
+    .check-box svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0;
+      transform: scale(0.45);
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .check-label:hover .check-box {
+      border-color: var(--accent-light);
+      background: var(--bg-top);
+    }
+
+    .check-input:focus-visible + .check-box {
+      outline: 2.5px solid var(--accent-light);
+      outline-offset: 2px;
+    }
+
+    .check-input:checked + .check-box {
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      border-color: var(--accent);
+      box-shadow: 0 2px 7px rgba(2, 132, 199, 0.25);
+    }
+
+    .check-input:checked + .check-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .check-text {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .check-input:checked ~ .check-wrap .check-text {
+      color: var(--accent);
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    /* =====================================================================
+       KARTU SHOLAT (RELIGI)
+       ===================================================================== */
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prayer-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      transition: background var(--ease), border-color var(--ease);
+    }
+
+    .prayer-card.is-complete {
+      background: var(--card-done);
+      border-color: var(--accent-light);
+    }
+
+    .tahajud-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+      border-color: var(--border-strong);
+    }
+
+    .prayer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prayer-top .check-text {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .time-inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sunnah-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    @media (min-width: 560px) {
+      .sunnah-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sunnah-box {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--card-tint);
+      border: 1px solid var(--border);
+      transition: background var(--ease), border-color var(--ease);
+    }
+
+    .sunnah-box.is-checked {
+      background: var(--tint-soft);
+      border-color: var(--accent-light);
+    }
+
+    .sunnah-box .check-text { font-size: 0.85rem; }
+
+    .mengaji-box {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #F8FCFF;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mengaji-box.is-checked {
+      background: var(--tint-soft);
+      border-color: var(--accent-light);
+    }
+
+    .mengaji-box .check-text { font-size: 0.86rem; }
+
+    /* =====================================================================
+       FORM & LIST DINAMIS (Belajar Agama & Target)
+       ===================================================================== */
+    .form-box {
+      background: var(--bg-top);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .list-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      transition: background var(--ease), border-color var(--ease);
+    }
+
+    .list-item.is-checked {
+      background: var(--card-done);
+      border-color: var(--accent-light);
+    }
+
+    .list-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .list-meta {
+      margin: 5px 0 0 30px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .list-note {
+      margin: 5px 0 0 30px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    .inline-confirm {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 16px 12px;
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      background: var(--bg-top);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .mini-add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* =====================================================================
+       GRAFIK 7 HARI (BERANDA)
+       ===================================================================== */
+    .chart-7 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      padding: 14px 8px 10px;
+      background: var(--bg-top);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background var(--ease);
+    }
+
+    .chart-col:hover { background: rgba(186, 230, 253, 0.45); }
+    .chart-col.is-selected { background: rgba(14, 165, 233, 0.14); }
+
+    .chart-pct {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .chart-track {
+      width: 100%;
+      max-width: 38px;
+      height: 105px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .chart-fill {
+      width: 100%;
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--accent-light) 55%, var(--accent) 100%);
+      border-radius: 7px 7px 0 0;
+      transition: height 0.35s ease;
+    }
+
+    .chart-date {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .chart-col.is-selected .chart-date { color: var(--accent); }
+
+    .sport-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+
+    .sport-dot.is-active {
+      background: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+
+    /* =====================================================================
+       HALAMAN OLAHRAGA
+       ===================================================================== */
+    .sport-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .sport-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .sport-page-title {
+      margin: 4px 0 0;
+      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sport-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .sport-kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .sport-kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sport-kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sport-kpi-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .sport-sections-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 960px) {
+      .sport-sections-grid {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: start;
+      }
+    }
+
+    .toggle-done-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: var(--bg-top);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .toggle-done-bar.is-done {
+      background: var(--tint-soft);
+      border-color: var(--accent-light);
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .time-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Timer / Stopwatch Plank */
+    .timer-panel {
+      background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .timer-mode-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .timer-display-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0 10px;
+    }
+
+    .timer-ring-box {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-time-text {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .timer-sub-text {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    /* Riwayat Olahraga 7 Hari */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      background: #FFFFFF;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.84rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-top);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr.is-selected td { background: #F0F9FF; }
+    tr.is-clickable { cursor: pointer; }
+    tr.is-clickable:hover td { background: #F5FAFF; }
+
+    /* =====================================================================
+       MODAL PENGATURAN & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 66, 0.36);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .modal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 13px;
+      background: var(--bg-top);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .modal-item-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-item-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .reset-confirm-box {
+      padding: 12px;
+      border-radius: 13px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      margin-bottom: 10px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .toast-container {
+        left: auto;
+        right: 22px;
+        align-items: flex-end;
+      }
+    }
+
+    .toast {
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: toastUp 0.22s ease;
+    }
+
+    @keyframes toastUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- =================================================================
+         HEADER UTAMA
+         ================================================================= -->
+    <header class="app-header">
+      <svg class="header-ornament" viewBox="0 0 220 160" fill="none" aria-hidden="true">
+        <circle cx="156" cy="60" r="56" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" />
+        <path d="M156 20C134 25 119 45 119 68C119 95 141 117 168 117C179 117 189 113 197 107C189 120 174 129 157 129C130 129 108 107 108 80C108 50 129 25 156 20Z" fill="currentColor" opacity="0.35" />
+        <path d="M184 36L186.5 43L193.5 45.5L186.5 48L184 55L181.5 48L174.5 45.5L181.5 43L184 36Z" fill="currentColor" opacity="0.65" />
+      </svg>
+
+      <div class="header-row-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M14.5 3.5C10.1 4.2 6.8 8 6.8 12.6C6.8 17.7 10.9 21.8 16 21.8C17.9 21.8 19.7 21.2 21.1 20.1C19.6 22.1 17.1 23.3 14.3 23.3C9 23.3 4.7 19 4.7 13.7C4.7 8.4 9 4.1 14.3 4.1L14.5 3.5Z" fill="currentColor" transform="translate(0 -1.5)"/>
+              <path d="M18.2 4.5L19.1 7L21.6 7.9L19.1 8.8L18.2 11.3L17.3 8.8L14.8 7.9L17.3 7L18.2 4.5Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">AZ-TODAY</h1>
+            <p class="brand-sub">Pelacak Ibadah, Olahraga &amp; Belajar</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <nav class="nav-pills" aria-label="Navigasi halaman">
+            <button type="button" class="nav-pill is-active" id="nav-beranda" data-route="beranda">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+              Beranda
+            </button>
+            <button type="button" class="nav-pill" id="nav-olahraga" data-route="olahraga">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"></path><path d="m21 21-1-1"></path><path d="m3 3 1 1"></path><path d="m18 22 4-4"></path><path d="m2 6 4-4"></path><path d="m3 10 7-7"></path><path d="m14 21 7-7"></path></svg>
+              Olahraga
+            </button>
+            <button type="button" class="nav-pill" id="nav-belajar" data-route="belajar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              Belajar
+            </button>
+          </nav>
+
+          <button type="button" class="icon-btn" id="btn-open-settings" title="Pengaturan & Backup" aria-label="Pengaturan dan Backup">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-row-bottom">
+        <div class="date-nav">
+          <button type="button" class="icon-btn" id="btn-prev-day" title="Hari kemarin" aria-label="Hari kemarin">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <input type="date" class="date-input" id="date-picker" aria-label="Pilih tanggal" />
+          <button type="button" class="btn" id="btn-today">Hari Ini</button>
+          <button type="button" class="icon-btn" id="btn-next-day" title="Hari besok" aria-label="Hari besok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+          <span class="date-label-badge" id="active-date-label"></span>
+        </div>
+
+        <div class="save-badge" id="save-status" aria-live="polite">
+          <span class="save-dot"></span>
+          <span id="save-status-text">Tersimpan otomatis ✓</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         HALAMAN 1: BERANDA (#beranda)
+         ================================================================= -->
+    <main id="page-beranda">
+      <!-- Ringkasan Harian -->
+      <section class="card summary-card-full" aria-label="Ringkasan harian">
+        <div class="progress-head">
+          <strong style="color:var(--text-main);">Progres Ibadah Religi Hari Ini</strong>
+          <strong class="tabular" style="color:var(--accent);" id="beranda-religi-pct">0%</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="beranda-religi-bar">
+          <div class="progress-fill" id="beranda-religi-fill"></div>
+        </div>
+        <div style="margin-top:5px; font-size:0.78rem; color:var(--text-muted);" id="beranda-religi-sub">0 dari 21 item religi selesai</div>
+
+        <div class="kpi-mini-grid">
+          <div class="kpi-mini kpi-mini-clickable" id="kpi-card-religi" role="button" tabindex="0">
+            <div class="kpi-mini-label">Ibadah</div>
+            <div class="kpi-mini-val tabular" id="kpi-religi">0/21</div>
+          </div>
+          <div class="kpi-mini kpi-mini-clickable" id="kpi-card-olahraga" role="button" tabindex="0">
+            <div class="kpi-mini-label">Olahraga</div>
+            <div class="kpi-mini-val tabular" id="kpi-olahraga">0 sesi</div>
+          </div>
+          <div class="kpi-mini kpi-mini-clickable" id="kpi-card-belajar" role="button" tabindex="0">
+            <div class="kpi-mini-label">Belajar</div>
+            <div class="kpi-mini-val tabular" id="kpi-belajar">0 materi</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Cepat ke Halaman Terpisah: Olahraga & Belajar -->
+      <section class="quick-nav-grid" aria-label="Menu cepat ke halaman Olahraga dan Belajar">
+        <!-- KARTU PREVIEW OLAHRAGA -->
+        <div class="sport-preview-card" id="sport-preview-card" role="button" tabindex="0" aria-label="Buka Halaman Olahraga">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div class="card-title-wrap">
+              <div class="card-icon" style="background:#FFFFFF; border:1px solid var(--border-strong);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"></path><path d="m21 21-1-1"></path><path d="m3 3 1 1"></path><path d="m18 22 4-4"></path><path d="m2 6 4-4"></path><path d="m3 10 7-7"></path><path d="m14 21 7-7"></path></svg>
+              </div>
+              <div>
+                <h2 class="card-title">Olahraga</h2>
+                <p class="card-sub">Ketuk untuk mencatat Push Up &amp; Plank</p>
+              </div>
+            </div>
+            <span class="badge tabular" id="preview-sport-badge">0/2 selesai</span>
+          </div>
+
+          <div class="sport-preview-items">
+            <div class="sport-mini-box" id="preview-pushup-box">
+              <div class="sport-mini-top">
+                <span class="sport-mini-name">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"></path><path d="M6 18v-3l5-5 4 2 3 6"></path><circle cx="11" cy="7" r="2"></circle></svg>
+                  Push Up
+                </span>
+                <span class="badge badge-muted" id="preview-pushup-status">Belum</span>
+              </div>
+              <div class="sport-mini-meta tabular" id="preview-pushup-meta">0 repetisi · belum ada jam</div>
+            </div>
+
+            <div class="sport-mini-box" id="preview-plank-box">
+              <div class="sport-mini-top">
+                <span class="sport-mini-name">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+                  Plank
+                </span>
+                <span class="badge badge-muted" id="preview-plank-status">Belum</span>
+              </div>
+              <div class="sport-mini-meta tabular" id="preview-plank-meta">0 dtk · belum ada jam</div>
+            </div>
+          </div>
+
+          <div class="sport-preview-cta">
+            <span>Catat sesi, timer &amp; riwayat olahraga</span>
+            <span>Buka Halaman Olahraga →</span>
+          </div>
+        </div>
+
+        <!-- KARTU PREVIEW BELAJAR (Klik -> #belajar) -->
+        <div class="sport-preview-card" id="belajar-preview-card" role="button" tabindex="0" aria-label="Buka Halaman Belajar">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div class="card-title-wrap">
+              <div class="card-icon" style="background:#FFFFFF; border:1px solid var(--border-strong);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </div>
+              <div>
+                <h2 class="card-title">Belajar</h2>
+                <p class="card-sub">Belajar Agama &amp; ilmu apa saja</p>
+              </div>
+            </div>
+            <span class="badge tabular" id="preview-belajar-badge">0/0 selesai</span>
+          </div>
+
+          <div class="sport-preview-items">
+            <div class="sport-mini-box" id="preview-agama-box">
+              <div class="sport-mini-top">
+                <span class="sport-mini-name">Belajar Agama</span>
+                <span class="badge badge-muted tabular" id="preview-agama-count">0 materi</span>
+              </div>
+              <div class="sport-mini-meta tabular" id="preview-agama-meta">0 mnt · belum ada catatan</div>
+            </div>
+
+            <div class="sport-mini-box" id="preview-umum-box">
+              <div class="sport-mini-top">
+                <span class="sport-mini-name">Ilmu Lainnya</span>
+                <span class="badge badge-muted tabular" id="preview-umum-count">0 materi</span>
+              </div>
+              <div class="sport-mini-meta tabular" id="preview-umum-meta">0 mnt · ketik bebas</div>
+            </div>
+          </div>
+
+          <div class="sport-preview-cta">
+            <span id="preview-belajar-total-meta">Total hari ini: 0 materi · 0 mnt</span>
+            <span>Buka Halaman Belajar →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid Utama Beranda: Religi + Catatan/Target -->
+      <div class="beranda-grid">
+        <!-- KOLOM RELIGI (tanpa Belajar Agama) -->
+        <section class="card" aria-labelledby="heading-religi">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+              </div>
+              <div>
+                <h2 class="card-title" id="heading-religi">Kolom Religi</h2>
+                <p class="card-sub">Tahajud, 5 waktu sholat lengkap dengan sunnah &amp; mengaji</p>
+              </div>
+            </div>
+            <span class="badge tabular" id="religi-badge">0/21</span>
+          </div>
+
+          <div class="prayer-list" id="religi-list"></div>
+
+          <button type="button" class="religi-moved-link" id="btn-religi-to-belajar">
+            <span>Belajar Agama telah dipindahkan ke halaman Belajar</span>
+            <span>Buka Belajar →</span>
+          </button>
+        </section>
+
+        <!-- KOLOM KANAN: CATATAN & TARGET HARIAN -->
+        <div class="stack">
+          <section class="card" aria-labelledby="heading-target">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" id="heading-target">Catatan &amp; Target Harian</h2>
+                  <p class="card-sub">Checklist tambahan &amp; catatan bebas</p>
+                </div>
+              </div>
+            </div>
+
+            <form id="target-form" class="mini-add-row">
+              <input type="text" id="target-input" class="input" placeholder="Tambah target harian (mis. Sedekah subuh)" />
+              <button type="submit" class="btn btn-primary btn-sm" style="height:36px;">Tambah</button>
+            </form>
+            <div class="item-list" id="target-list" style="margin-bottom:14px;"></div>
+
+            <div>
+              <label class="field-label" for="daily-note">Catatan Harian</label>
+              <textarea id="daily-note" class="textarea" placeholder="Tulis refleksi, evaluasi, atau pengingat singkat hari ini..."></textarea>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- RIWAYAT 7 HARI (BERANDA) -->
+      <section class="card" aria-labelledby="heading-riwayat">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </div>
+            <div>
+              <h2 class="card-title" id="heading-riwayat">Riwayat 7 Hari Terakhir</h2>
+              <p class="card-sub">Klik batang untuk membuka tanggal</p>
+            </div>
+          </div>
+          <div class="nav-pills" role="group" aria-label="Pilih grafik riwayat">
+            <button type="button" class="nav-pill is-active" data-chart-tab="ibadah" style="padding:5px 11px; font-size:0.78rem;">Ibadah</button>
+            <button type="button" class="nav-pill" data-chart-tab="olahraga" style="padding:5px 11px; font-size:0.78rem;">Olahraga</button>
+            <button type="button" class="nav-pill" data-chart-tab="belajar" style="padding:5px 11px; font-size:0.78rem;">Belajar</button>
+          </div>
+        </div>
+        <div class="chart-7" id="history-chart-7"></div>
+      </section>
+    </main>
+
+    <!-- =================================================================
+         HALAMAN 2: OLAHRAGA (#olahraga)
+         ================================================================= -->
+    <main id="page-olahraga" class="is-hidden">
+      <div class="sport-hero">
+        <div>
+          <button type="button" class="btn btn-sm" id="btn-back-beranda">← Kembali ke Beranda</button>
+          <h2 class="sport-page-title">Olahraga</h2>
+          <p style="margin:2px 0 0; font-size:0.86rem; color:var(--text-muted);" id="sport-date-subtitle"></p>
+        </div>
+      </div>
+
+      <!-- KPI Ringkas Olahraga Hari Ini -->
+      <div class="sport-kpi-grid">
+        <div class="sport-kpi-card">
+          <div class="sport-kpi-label">Status Olahraga Hari Ini</div>
+          <div class="sport-kpi-val tabular" id="sport-kpi-status">0/2 selesai</div>
+        </div>
+        <div class="sport-kpi-card">
+          <div class="sport-kpi-label">Total Push Up Hari Ini</div>
+          <div class="sport-kpi-val tabular" id="sport-kpi-pushup">0 repetisi</div>
+        </div>
+        <div class="sport-kpi-card">
+          <div class="sport-kpi-label">Total Plank Hari Ini</div>
+          <div class="sport-kpi-val tabular" id="sport-kpi-plank">0 dtk</div>
+        </div>
+      </div>
+
+      <div class="sport-sections-grid">
+        <!-- BAGIAN 1: PUSH UP -->
+        <section class="card" aria-labelledby="heading-pushup">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"></path><path d="M6 18v-3l5-5 4 2 3 6"></path><circle cx="11" cy="7" r="2"></circle></svg>
+              </div>
+              <div>
+                <h3 class="card-title" id="heading-pushup">Push Up</h3>
+                <p class="card-sub">Catat repetisi, set, dan waktu melakukannya</p>
+              </div>
+            </div>
+            <span class="badge tabular" id="pushup-count-badge">0 sesi</span>
+          </div>
+
+          <div class="toggle-done-bar" id="pushup-toggle-bar">
+            <div id="pushup-main-check-slot"></div>
+            <span class="badge badge-muted" id="pushup-done-badge">Belum</span>
+          </div>
+
+          <form id="pushup-form" class="form-box" novalidate>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="pushup-reps">Jumlah Repetisi</label>
+                <input type="number" id="pushup-reps" class="input tabular" min="1" value="10" required />
+                <div class="quick-row">
+                  <button type="button" class="btn btn-sm btn-soft" data-rep-delta="-5">-5</button>
+                  <button type="button" class="btn btn-sm btn-soft" data-rep-delta="5">+5</button>
+                  <button type="button" class="btn btn-sm btn-soft" data-rep-delta="10">+10</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="pushup-sets">Jumlah Set</label>
+                <input type="number" id="pushup-sets" class="input tabular" min="1" value="1" required />
+                <span class="field-hint tabular" id="pushup-calc-hint">Total: 10 repetisi</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="pushup-time">Jam dilakukan (contoh: 06:30)</label>
+              <div class="time-input-row">
+                <input type="time" id="pushup-time" class="time-input" />
+                <button type="button" class="btn btn-sm btn-soft" id="btn-pushup-now">Jam Sekarang</button>
+              </div>
+              <span class="field-hint">Format 24 jam, mis. 06:30 pagi atau 17:15 sore</span>
+            </div>
+
+            <div>
+              <label class="field-label" for="pushup-note">Catatan (opsional)</label>
+              <input type="text" id="pushup-note" class="input" placeholder="Mis. push up biasa / lutut / pemanasan pagi" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Simpan Sesi Push Up</button>
+          </form>
+
+          <h4 style="margin:0 0 8px; font-size:0.86rem; color:var(--text-muted);">Sesi Push Up Hari Ini</h4>
+          <div class="item-list" id="pushup-session-list"></div>
+        </section>
+
+        <!-- BAGIAN 2: PLANK -->
+        <section class="card" aria-labelledby="heading-plank">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+              </div>
+              <div>
+                <h3 class="card-title" id="heading-plank">Plank</h3>
+                <p class="card-sub">Timer bawaan &amp; catatan durasi plank</p>
+              </div>
+            </div>
+            <span class="badge tabular" id="plank-count-badge">0 sesi</span>
+          </div>
+
+          <div class="toggle-done-bar" id="plank-toggle-bar">
+            <div id="plank-main-check-slot"></div>
+            <span class="badge badge-muted" id="plank-done-badge">Belum</span>
+          </div>
+
+          <!-- TIMER / STOPWATCH PLANK -->
+          <div class="timer-panel">
+            <div class="timer-mode-row">
+              <div class="nav-pills" role="group" aria-label="Mode timer plank">
+                <button type="button" class="nav-pill is-active" id="timer-mode-stopwatch" style="padding:5px 11px; font-size:0.78rem;">Stopwatch</button>
+                <button type="button" class="nav-pill" id="timer-mode-countdown" style="padding:5px 11px; font-size:0.78rem;">Target Mundur</button>
+              </div>
+              <span class="timer-sub-text" id="timer-status-text">Siap</span>
+            </div>
+
+            <div class="quick-row" id="timer-presets-row" style="justify-content:center; margin-bottom:8px;">
+              <button type="button" class="btn btn-sm" data-preset="30">30 dtk</button>
+              <button type="button" class="btn btn-sm" data-preset="45">45 dtk</button>
+              <button type="button" class="btn btn-sm" data-preset="60">60 dtk</button>
+              <button type="button" class="btn btn-sm" data-preset="90">90 dtk</button>
+              <button type="button" class="btn btn-sm" data-preset="120">120 dtk</button>
+            </div>
+
+            <div class="timer-display-wrap">
+              <div class="timer-ring-box">
+                <svg class="timer-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" stroke="#FFFFFF" stroke-width="8" fill="none"></circle>
+                  <circle id="timer-ring-progress" cx="60" cy="60" r="52" stroke="#0EA5E9" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+                </svg>
+                <span class="timer-time-text" id="timer-display">00:00</span>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-timer-start">Mulai</button>
+              <button type="button" class="btn btn-sm" id="btn-timer-pause">Jeda</button>
+              <button type="button" class="btn btn-sm" id="btn-timer-reset">Reset</button>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-timer-apply">Pakai Durasi &amp; Jam Sekarang</button>
+            </div>
+          </div>
+
+          <!-- FORM SESI PLANK -->
+          <form id="plank-form" class="form-box" novalidate>
+            <div>
+              <span class="field-label">Durasi Plank</span>
+              <div class="grid-2">
+                <div>
+                  <label class="sr-only" for="plank-min">Menit</label>
+                  <input type="number" id="plank-min" class="input tabular" min="0" max="60" value="0" placeholder="Menit" />
+                  <span class="field-hint">Menit</span>
+                </div>
+                <div>
+                  <label class="sr-only" for="plank-sec">Detik</label>
+                  <input type="number" id="plank-sec" class="input tabular" min="0" max="59" value="30" placeholder="Detik" />
+                  <span class="field-hint">Detik</span>
+                </div>
+              </div>
+              <div class="quick-row">
+                <button type="button" class="btn btn-sm btn-soft" data-plank-quick="30">30 dtk</button>
+                <button type="button" class="btn btn-sm btn-soft" data-plank-quick="45">45 dtk</button>
+                <button type="button" class="btn btn-sm btn-soft" data-plank-quick="60">60 dtk</button>
+                <button type="button" class="btn btn-sm btn-soft" data-plank-quick="90">90 dtk</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="plank-time">Jam dilakukan (contoh: 06:35)</label>
+              <div class="time-input-row">
+                <input type="time" id="plank-time" class="time-input" />
+                <button type="button" class="btn btn-sm btn-soft" id="btn-plank-now">Jam Sekarang</button>
+              </div>
+              <span class="field-hint">Format 24 jam, mis. 06:35 pagi atau 17:20 sore</span>
+            </div>
+
+            <div>
+              <label class="field-label" for="plank-note">Catatan (opsional)</label>
+              <input type="text" id="plank-note" class="input" placeholder="Mis. elbow plank / side plank" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Simpan Sesi Plank</button>
+          </form>
+
+          <h4 style="margin:0 0 8px; font-size:0.86rem; color:var(--text-muted);">Sesi Plank Hari Ini</h4>
+          <div class="item-list" id="plank-session-list"></div>
+        </section>
+      </div>
+
+      <!-- RIWAYAT OLAHRAGA 7 HARI TERAKHIR -->
+      <section class="card" aria-labelledby="heading-sport-history">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <div>
+              <h3 class="card-title" id="heading-sport-history">Riwayat Olahraga 7 Hari Terakhir</h3>
+              <p class="card-sub">Klik baris tanggal untuk langsung membukanya</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th>Push Up (Total &amp; Jam)</th>
+                <th>Plank (Total &amp; Jam)</th>
+              </tr>
+            </thead>
+            <tbody id="sport-history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================
+         HALAMAN 3: BELAJAR (#belajar) — HALAMAN BARU
+         ================================================================= -->
+    <main id="page-belajar" class="is-hidden">
+      <div class="sport-hero">
+        <div>
+          <button type="button" class="btn btn-sm" id="btn-belajar-back">← Kembali ke Beranda</button>
+          <h2 class="sport-page-title">Belajar</h2>
+          <p style="margin:2px 0 0; font-size:0.86rem; color:var(--text-muted);" id="belajar-date-subtitle"></p>
+        </div>
+
+        <div class="nav-pills" role="group" aria-label="Filter tampilan belajar">
+          <button type="button" class="nav-pill is-active" data-belajar-filter="all" style="padding:6px 12px; font-size:0.8rem;">Semua</button>
+          <button type="button" class="nav-pill" data-belajar-filter="agama" style="padding:6px 12px; font-size:0.8rem;">Belajar Agama</button>
+          <button type="button" class="nav-pill" data-belajar-filter="umum" style="padding:6px 12px; font-size:0.8rem;">Ilmu Lainnya</button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Belajar Hari Ini -->
+      <div class="sport-kpi-grid">
+        <div class="sport-kpi-card">
+          <div class="sport-kpi-label">Total Materi Dicatat</div>
+          <div class="sport-kpi-val tabular" id="belajar-kpi-total">0 materi</div>
+        </div>
+        <div class="sport-kpi-card">
+          <div class="sport-kpi-label">Selesai (Terceklis)</div>
+          <div class="sport-kpi-val tabular" id="belajar-kpi-done">0/0</div>
+        </div>
+        <div class="sport-kpi-card">
+          <div class="sport-kpi-label">Total Durasi Belajar</div>
+          <div class="sport-kpi-val tabular" id="belajar-kpi-dur">0 mnt</div>
+        </div>
+      </div>
+
+      <div class="sport-sections-grid">
+        <!-- BAGIAN 1: BELAJAR AGAMA -->
+        <section class="card" id="section-belajar-agama" aria-labelledby="heading-belajar-agama">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+              </div>
+              <div>
+                <h3 class="card-title" id="heading-belajar-agama">Belajar Agama</h3>
+                <p class="card-sub">Kajian, tafsir, fiqih, hadits, sirah, atau kitab</p>
+              </div>
+            </div>
+            <span class="badge tabular" id="agama-badge">0/0 selesai</span>
+          </div>
+
+          <form id="agama-form" class="form-box" novalidate>
+            <div>
+              <label class="field-label" for="agama-title">Judul / Materi / Topik *</label>
+              <input type="text" id="agama-title" class="input" placeholder="Mis. Tafsir Juz Amma / Fiqih Sholat" required />
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="agama-category">Kategori</label>
+                <select id="agama-category" class="select">
+                  <option value="Al-Qur'an & Tafsir">Al-Qur'an &amp; Tafsir</option>
+                  <option value="Fiqih">Fiqih</option>
+                  <option value="Aqidah & Akhlak">Aqidah &amp; Akhlak</option>
+                  <option value="Hadits">Hadits</option>
+                  <option value="Sirah">Sirah</option>
+                  <option value="Kajian Umum">Kajian Umum</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="agama-source">Sumber / Ustadz / Kitab</label>
+                <input type="text" id="agama-source" class="input" placeholder="Opsional" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="agama-time">Waktu Belajar (HH:mm)</label>
+                <div class="time-input-row">
+                  <input type="time" id="agama-time" class="time-input" />
+                  <button type="button" class="btn btn-sm btn-soft" id="btn-agama-now">Jam Sekarang</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="agama-duration">Durasi (menit)</label>
+                <input type="number" id="agama-duration" class="input tabular" min="0" max="600" placeholder="20" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="agama-note">Keterangan / Poin Penting</label>
+              <textarea id="agama-note" class="textarea" style="min-height:66px;" placeholder="Catat rangkuman atau intisari yang didapat..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Belajar Agama</button>
+          </form>
+
+          <div class="item-list" id="agama-list"></div>
+        </section>
+
+        <!-- BAGIAN 2: BELAJAR ILMU APA SAJA (KETIK SENDIRI) -->
+        <section class="card" id="section-belajar-umum" aria-labelledby="heading-belajar-umum">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </div>
+              <div>
+                <h3 class="card-title" id="heading-belajar-umum">Belajar Ilmu Apa Saja (Ketik Sendiri)</h3>
+                <p class="card-sub">Bebas ketik nama ilmu/bidang apa pun</p>
+              </div>
+            </div>
+            <span class="badge tabular" id="umum-badge">0/0 selesai</span>
+          </div>
+
+          <form id="umum-form" class="form-box" novalidate>
+            <div>
+              <label class="field-label" for="umum-field">Nama Ilmu / Bidang *</label>
+              <input type="text" id="umum-field" class="input" placeholder="Contoh: Jaringan Komputer, Bahasa Inggris, Desain, Coding, Bisnis..." required />
+              <div class="chip-wrap" id="umum-chips"></div>
+            </div>
+            <div>
+              <label class="field-label" for="umum-topic">Topik / Materi Spesifik</label>
+              <input type="text" id="umum-topic" class="input" placeholder="Contoh: Subnetting VLSM, Latihan speaking 15 menit" />
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="umum-time">Waktu Belajar (HH:mm)</label>
+                <div class="time-input-row">
+                  <input type="time" id="umum-time" class="time-input" />
+                  <button type="button" class="btn btn-sm btn-soft" id="btn-umum-now">Jam Sekarang</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="umum-duration">Durasi (menit)</label>
+                <input type="number" id="umum-duration" class="input tabular" min="0" max="600" placeholder="30" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="umum-note">Catatan / Rangkuman</label>
+              <textarea id="umum-note" class="textarea" style="min-height:66px;" placeholder="Poin penting, latihan, atau link referensi..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Catatan Ilmu</button>
+          </form>
+
+          <div class="item-list" id="umum-list"></div>
+        </section>
+      </div>
+
+      <!-- RIWAYAT BELAJAR 7 HARI TERAKHIR -->
+      <section class="card" aria-labelledby="heading-belajar-history">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </div>
+            <div>
+              <h3 class="card-title" id="heading-belajar-history">Riwayat Belajar 7 Hari Terakhir</h3>
+              <p class="card-sub">Perbandingan Belajar Agama vs Ilmu Lainnya (klik tanggal untuk membuka)</p>
+            </div>
+          </div>
+          <div class="chart-legend" style="margin-top:0;">
+            <span><i class="legend-dot" style="background:#0284c7;"></i>Belajar Agama</span>
+            <span><i class="legend-dot" style="background:#0d9488;"></i>Ilmu Lainnya</span>
+          </div>
+        </div>
+
+        <div class="chart-7" id="belajar-chart-7" style="margin-bottom:14px;"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Belajar Agama</th>
+                <th>Ilmu Lainnya</th>
+                <th>Total Durasi</th>
+              </tr>
+            </thead>
+            <tbody id="belajar-history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================
+       MODAL PENGATURAN (Export, Import, Reset 2 Langkah Inline)
+       =================================================================== -->
+  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="settings-title">Pengaturan &amp; Backup</h3>
+        <button type="button" class="mini-icon-btn" id="btn-close-settings" aria-label="Tutup modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-item">
+        <div>
+          <div class="modal-item-title">Export Backup (JSON)</div>
+          <div class="modal-item-desc">Unduh seluruh data Religi, Olahraga, Catatan &amp; Target</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-export">Export</button>
+      </div>
+
+      <div class="modal-item">
+        <div>
+          <div class="modal-item-title">Import Backup (JSON)</div>
+          <div class="modal-item-desc">Pulihkan data backup lama maupun terbaru secara aman</div>
+        </div>
+        <label class="btn btn-sm" for="import-file" style="cursor:pointer;">Pilih File</label>
+        <input type="file" id="import-file" accept="application/json,.json" class="sr-only" />
+      </div>
+
+      <div class="modal-item" id="reset-step-1">
+        <div>
+          <div class="modal-item-title">Reset Hari Ini</div>
+          <div class="modal-item-desc" id="reset-desc">Kosongkan data pada tanggal aktif</div>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-reset-ask">Reset</button>
+      </div>
+
+      <div class="reset-confirm-box is-hidden" id="reset-step-2">
+        <div class="modal-item-title" style="color:var(--danger-text);">Yakin ingin mengosongkan data tanggal ini?</div>
+        <div class="modal-item-desc" style="color:#7F1D1D; margin-bottom:10px;">Seluruh ceklis religi, belajar, target, catatan, dan sesi olahraga pada tanggal aktif akan dihapus.</div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-sm" id="btn-reset-cancel">Batal</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-reset-confirm">Ya, Kosongkan</button>
+        </div>
+      </div>
+
+      <p style="margin:12px 0 0; font-size:0.78rem; color:var(--text-muted); line-height:1.45;">
+        Semua perubahan disimpan otomatis di <strong>localStorage</strong> perangkat/browser ini. Gunakan Export JSON secara berkala untuk cadangan.
+      </p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =================================================================
+         KONSTANTA & DATA REFERENSI
+         ================================================================= */
+      const STORAGE_KEY = 'az_today_data_v1';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 52; // 326.73
+
+      const PRAYERS = [
+        { id: 'shubuh', name: 'Shubuh', beforeDesc: 'Qobliyah (2 rakaat)', afterDesc: 'Ba\'diyah / dzikir pagi' },
+        { id: 'dzuhur', name: 'Dzuhur', beforeDesc: 'Qobliyah (2/4 rakaat)', afterDesc: 'Ba\'diyah (2/4 rakaat)' },
+        { id: 'ashar', name: 'Ashar', beforeDesc: 'Qobliyah (2/4 rakaat)', afterDesc: 'Ba\'diyah / dzikir petang' },
+        { id: 'maghrib', name: 'Maghrib', beforeDesc: 'Qobliyah (2 rakaat)', afterDesc: 'Ba\'diyah (2 rakaat)' },
+        { id: 'isya', name: 'Isya', beforeDesc: 'Qobliyah (2 rakaat)', afterDesc: 'Ba\'diyah (2 rakaat)' }
+      ];
+
+      const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+      /* =================================================================
+         UTILITAS UMUM
+         ================================================================= */
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+
+      function toDateKey(d) {
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+
+      function parseDateKey(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function addDays(key, delta) {
+        const d = parseDateKey(key);
+        d.setDate(d.getDate() + delta);
+        return toDateKey(d);
+      }
+
+      function formatDateIndo(key) {
+        const d = parseDateKey(key);
+        return `${DAY_NAMES[d.getDay()]}, ${d.getDate()} ${MONTH_SHORT[d.getMonth()]} ${d.getFullYear()}`;
+      }
+
+      function formatDateCompact(key) {
+        const d = parseDateKey(key);
+        return `${DAY_NAMES[d.getDay()].slice(0, 3)}, ${d.getDate()} ${MONTH_SHORT[d.getMonth()]}`;
+      }
+
+      function getNowTimeHHMM() {
+        const now = new Date();
+        return `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      }
+
+      function formatDuration(totalSeconds) {
+        const sec = Math.max(0, Math.floor(totalSeconds || 0));
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        if (m === 0) return `${s} dtk`;
+        if (s === 0) return `${m} mnt`;
+        return `${m} mnt ${s} dtk`;
+      }
+
+      function formatClockMMSS(totalSeconds) {
+        const sec = Math.max(0, Math.floor(totalSeconds || 0));
+        return `${pad2(Math.floor(sec / 60))}:${pad2(sec % 60)}`;
+      }
+
+      function showToast(msg) {
+        const wrap = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2400);
+      }
+
+      function makeCheckSvg() {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '3.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        const poly = document.createElementNS(ns, 'polyline');
+        poly.setAttribute('points', '20 6 9 17 4 12');
+        svg.appendChild(poly);
+        return svg;
+      }
+
+      function createCheckbox(id, checked, text, desc, onChange) {
+        const label = document.createElement('label');
+        label.className = 'check-label';
+        label.htmlFor = id;
+
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.id = id;
+        input.className = 'check-input';
+        input.checked = Boolean(checked);
+        input.addEventListener('change', (e) => onChange(e.target.checked));
+
+        const box = document.createElement('span');
+        box.className = 'check-box';
+        box.appendChild(makeCheckSvg());
+
+        const wrap = document.createElement('span');
+        wrap.className = 'check-wrap';
+
+        const title = document.createElement('span');
+        title.className = 'check-text';
+        title.textContent = text;
+        wrap.appendChild(title);
+
+        if (desc) {
+          const d = document.createElement('span');
+          d.className = 'check-desc';
+          d.textContent = desc;
+          wrap.appendChild(d);
+        }
+
+        label.appendChild(input);
+        label.appendChild(box);
+        label.appendChild(wrap);
+        return label;
+      }
+
+      /* =================================================================
+         STATE & LOCALSTORAGE (Kompatibel mundur dengan data lama)
+         ================================================================= */
+      let allData = {};
+      let selectedDate = toDateKey(new Date());
+      let currentRoute = 'beranda';
+      let chartTab = 'ibadah'; // 'ibadah' | 'olahraga' | 'belajar'
+      let belajarFilter = 'all'; // 'all' | 'agama' | 'umum'
+      let saveTimer = null;
+      let pendingDelete = { type: null, id: null };
+
+      function createEmptyDay() {
+        const prayers = {};
+        PRAYERS.forEach((p) => {
+          prayers[p.id] = {
+            wajib: false,
+            time: '',
+            sunnahBefore: false,
+            sunnahAfter: false,
+            mengaji: false,
+            mengajiNote: ''
+          };
+        });
+        return {
+          tahajud: { done: false, time: '', note: '' },
+          prayers,
+          targets: [],
+          note: '',
+          olahraga: {
+            pushup: { done: false, sessions: [] },
+            plank: { done: false, sessions: [] }
+          },
+          belajar: {
+            agama: [],
+            umum: []
+          }
+        };
+      }
+
+      function normalizeDay(raw) {
+        const base = createEmptyDay();
+        if (!raw || typeof raw !== 'object') return base;
+        // Migrasi mundur studyItems / belajarAgama lama -> belajar.agama
+        const legacyStudy = [];
+        if (Array.isArray(raw.studyItems)) {
+          raw.studyItems.forEach((it) => {
+            legacyStudy.push({
+              id: typeof it.id === 'string' ? it.id : uid(),
+              title: String(it.title || ''),
+              category: typeof it.category === 'string' && it.category ? it.category : 'Kajian Umum',
+              source: typeof it.source === 'string' ? it.source : '',
+              time: typeof it.time === 'string' ? it.time : '',
+              duration: it.duration !== undefined && it.duration !== null ? String(it.duration) : '',
+              note: typeof it.note === 'string' ? it.note : '',
+              done: Boolean(it.done)
+            });
+          });
+        }
+        if (raw.belajarAgama) {
+          if (typeof raw.belajarAgama === 'string' && raw.belajarAgama.trim()) {
+            legacyStudy.push({
+              id: uid(), title: raw.belajarAgama.trim(), category: 'Kajian Umum',
+              source: '', time: '', duration: '', note: '', done: true
+            });
+          } else if (Array.isArray(raw.belajarAgama)) {
+            raw.belajarAgama.forEach((it) => {
+              if (it && typeof it === 'object') {
+                legacyStudy.push({
+                  id: typeof it.id === 'string' ? it.id : uid(),
+                  title: String(it.title || it.topik || 'Belajar Agama'),
+                  category: typeof it.category === 'string' ? it.category : 'Kajian Umum',
+                  source: typeof it.source === 'string' ? it.source : '',
+                  time: typeof it.time === 'string' ? it.time : '',
+                  duration: it.duration ? String(it.duration) : '',
+                  note: typeof it.note === 'string' ? it.note : '',
+                  done: Boolean(it.done)
+                });
+              }
+            });
+          }
+        }
+
+        if (raw.belajar && typeof raw.belajar === 'object') {
+          base.belajar.agama = Array.isArray(raw.belajar.agama)
+            ? raw.belajar.agama.map((it) => ({
+                id: typeof it.id === 'string' ? it.id : uid(),
+                title: String(it.title || ''),
+                category: typeof it.category === 'string' && it.category ? it.category : 'Kajian Umum',
+                source: typeof it.source === 'string' ? it.source : '',
+                time: typeof it.time === 'string' ? it.time : '',
+                duration: it.duration !== undefined && it.duration !== null ? String(it.duration) : '',
+                note: typeof it.note === 'string' ? it.note : '',
+                done: Boolean(it.done)
+              }))
+            : legacyStudy;
+          base.belajar.umum = Array.isArray(raw.belajar.umum)
+            ? raw.belajar.umum.map((it) => ({
+                id: typeof it.id === 'string' ? it.id : uid(),
+                field: String(it.field || 'Umum'),
+                topic: String(it.topic || ''),
+                time: typeof it.time === 'string' ? it.time : '',
+                duration: it.duration !== undefined && it.duration !== null ? String(it.duration) : '',
+                note: typeof it.note === 'string' ? it.note : '',
+                done: Boolean(it.done)
+              }))
+            : [];
+        } else {
+          base.belajar.agama = legacyStudy;
+        }
+      function computeBelajarStats(day) {
+        const agama = day.belajar.agama || [];
+        const umum = day.belajar.umum || [];
+        const agamaDone = agama.filter((x) => x.done).length;
+        const umumDone = umum.filter((x) => x.done).length;
+        const agamaDur = agama.reduce((s, x) => s + (Math.max(0, parseInt(x.duration, 10) || 0)), 0);
+        const umumDur = umum.reduce((s, x) => s + (Math.max(0, parseInt(x.duration, 10) || 0)), 0);
+        return {
+          agamaCount: agama.length, agamaDone, agamaDur,
+          umumCount: umum.length, umumDone, umumDur,
+          totalCount: agama.length + umum.length,
+          totalDone: agamaDone + umumDone,
+          totalDur: agamaDur + umumDur
+        };
+      }
+
+      function getFieldSuggestions() {
+        const set = new Set();
+        Object.keys(allData).forEach((k) => {
+          const d = allData[k];
+          if (d && d.belajar && Array.isArray(d.belajar.umum)) {
+            d.belajar.umum.forEach((it) => {
+              if (it.field && it.field.trim()) set.add(it.field.trim());
+            });
+          }
+        });
+        return Array.from(set).slice(0, 8);
+      }
+
+      /* =================================================================
+         ROUTING SPA (#beranda, #olahraga, #belajar)
+         ================================================================= */
+      function navigateTo(route, updateHash = true) {
+        const valid = ['beranda', 'olahraga', 'belajar'];
+        currentRoute = valid.includes(route) ? route : 'beranda';
+
+        document.getElementById('page-beranda').classList.toggle('is-hidden', currentRoute !== 'beranda');
+        document.getElementById('page-olahraga').classList.toggle('is-hidden', currentRoute !== 'olahraga');
+        document.getElementById('page-belajar').classList.toggle('is-hidden', currentRoute !== 'belajar');
+
+        document.getElementById('nav-beranda').classList.toggle('is-active', currentRoute === 'beranda');
+        document.getElementById('nav-olahraga').classList.toggle('is-active', currentRoute === 'olahraga');
+        document.getElementById('nav-belajar').classList.toggle('is-active', currentRoute === 'belajar');
+
+        if (updateHash && window.location.hash !== `#${currentRoute}`) {
+          window.location.hash = `#${currentRoute}`;
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderCurrentPage();
+      }
+
+      function syncRouteFromHash() {
+        const hash = window.location.hash.replace('#', '').toLowerCase();
+        navigateTo(hash || 'beranda', false);
+      }
+
+      /* =================================================================
+         RENDER HEADER & RINGKASAN
+         ================================================================= */
+      function renderHeader() {
+        const todayKey = toDateKey(new Date());
+        document.getElementById('date-picker').value = selectedDate;
+        const label = formatDateIndo(selectedDate);
+        document.getElementById('active-date-label').textContent = selectedDate === todayKey ? `${label} (Hari Ini)` : label;
+        document.getElementById('sport-date-subtitle').textContent = `Catatan olahraga untuk ${label}`;
+        document.getElementById('belajar-date-subtitle').textContent = `Catatan Belajar Agama & ilmu bebas untuk ${label}`;
+        document.getElementById('reset-desc').textContent = `Kosongkan data untuk ${label}`;
+      }
+
+      function renderBerandaSummary() {
+        const day = getDay(selectedDate);
+        const rel = computeReligiStats(day);
+        const sp = computeSportStats(day);
+        const bl = computeBelajarStats(day);
+
+        document.getElementById('beranda-religi-pct').textContent = `${rel.pct}%`;
+        document.getElementById('beranda-religi-fill').style.width = `${rel.pct}%`;
+        document.getElementById('beranda-religi-bar').setAttribute('aria-valuenow', String(rel.pct));
+        document.getElementById('beranda-religi-sub').textContent = `${rel.done} dari ${rel.total} item religi selesai`;
+
+        document.getElementById('kpi-religi').textContent = `${rel.done}/${rel.total}`;
+        document.getElementById('kpi-olahraga').textContent = `${sp.pushupCount + sp.plankCount} sesi`;
+        document.getElementById('kpi-belajar').textContent = `${bl.totalCount} materi`;
+
+        // Update kartu preview Olahraga
+        const spBadge = document.getElementById('preview-sport-badge');
+        spBadge.textContent = `${sp.doneCount}/2 selesai`;
+        spBadge.className = 'badge tabular' + (sp.doneCount === 2 ? ' badge-success' : '');
+
+        document.getElementById('preview-pushup-box').classList.toggle('is-done', sp.pushupDone);
+        const puStatus = document.getElementById('preview-pushup-status');
+        puStatus.textContent = sp.pushupDone ? '✓ Selesai' : 'Belum';
+        puStatus.className = 'badge ' + (sp.pushupDone ? 'badge-success' : 'badge-muted');
+        document.getElementById('preview-pushup-meta').textContent =
+          `${sp.pushupReps} repetisi · ${sp.pushupLastTime ? 'jam ' + sp.pushupLastTime : 'belum ada jam'}`;
+
+        document.getElementById('preview-plank-box').classList.toggle('is-done', sp.plankDone);
+        const plStatus = document.getElementById('preview-plank-status');
+        plStatus.textContent = sp.plankDone ? '✓ Selesai' : 'Belum';
+        plStatus.className = 'badge ' + (sp.plankDone ? 'badge-success' : 'badge-muted');
+        document.getElementById('preview-plank-meta').textContent =
+          `${formatDuration(sp.plankSeconds)} · ${sp.plankLastTime ? 'jam ' + sp.plankLastTime : 'belum ada jam'}`;
+
+        // Update kartu preview Belajar
+        const blBadge = document.getElementById('preview-belajar-badge');
+        blBadge.textContent = `${bl.totalDone}/${bl.totalCount} selesai`;
+        blBadge.className = 'badge tabular' + (bl.totalCount > 0 && bl.totalDone === bl.totalCount ? ' badge-success' : '');
+
+        document.getElementById('preview-agama-box').classList.toggle('is-done', bl.agamaCount > 0 && bl.agamaDone === bl.agamaCount);
+        document.getElementById('preview-agama-count').textContent = `${bl.agamaCount} materi`;
+        document.getElementById('preview-agama-meta').textContent = `${bl.agamaDur} mnt · ${bl.agamaDone} selesai`;
+
+        document.getElementById('preview-umum-box').classList.toggle('is-done', bl.umumCount > 0 && bl.umumDone === bl.umumCount);
+        document.getElementById('preview-umum-count').textContent = `${bl.umumCount} materi`;
+        document.getElementById('preview-umum-meta').textContent = `${bl.umumDur} mnt · ${bl.umumDone} selesai`;
+
+        document.getElementById('preview-belajar-total-meta').textContent = `Total hari ini: ${bl.totalCount} materi · ${bl.totalDur} mnt`;
+      }
+          });
+        }
+
+        if (Array.isArray(raw.studyItems)) {
+          base.studyItems = raw.studyItems.map((it) => ({
+            id: typeof it.id === 'string' ? it.id : uid(),
+            title: String(it.title || ''),
+            source: typeof it.source === 'string' ? it.source : (typeof it.category === 'string' ? it.category : ''),
+            duration: it.duration !== undefined && it.duration !== null ? String(it.duration) : '',
+            note: typeof it.note === 'string' ? it.note : '',
+            done: Boolean(it.done)
+          }));
+        }
+
+        // Kompatibilitas key lama miniTodos -> targets
+        const rawTargets = Array.isArray(raw.targets) ? raw.targets : (Array.isArray(raw.miniTodos) ? raw.miniTodos : []);
+        base.targets = rawTargets.map((t) => ({
+          id: typeof t.id === 'string' ? t.id : uid(),
+          text: String(t.text || ''),
+          done: Boolean(t.done)
+        }));
+
+        base.note = typeof raw.note === 'string' ? raw.note : (typeof raw.reflection === 'string' ? raw.reflection : '');
+
+        if (raw.olahraga && typeof raw.olahraga === 'object') {
+          if (raw.olahraga.pushup && typeof raw.olahraga.pushup === 'object') {
+            base.olahraga.pushup.done = Boolean(raw.olahraga.pushup.done);
+            base.olahraga.pushup.sessions = Array.isArray(raw.olahraga.pushup.sessions)
+              ? raw.olahraga.pushup.sessions.map((s) => ({
+                  id: typeof s.id === 'string' ? s.id : uid(),
+                  reps: Math.max(1, parseInt(s.reps, 10) || 1),
+                  sets: Math.max(1, parseInt(s.sets, 10) || 1),
+                  time: typeof s.time === 'string' ? s.time : '',
+                  note: typeof s.note === 'string' ? s.note : '',
+                  done: s.done !== false
+                }))
+              : [];
+          }
+          if (raw.olahraga.plank && typeof raw.olahraga.plank === 'object') {
+            base.olahraga.plank.done = Boolean(raw.olahraga.plank.done);
+            base.olahraga.plank.sessions = Array.isArray(raw.olahraga.plank.sessions)
+              ? raw.olahraga.plank.sessions.map((s) => ({
+                  id: typeof s.id === 'string' ? s.id : uid(),
+                  seconds: Math.max(1, parseInt(s.seconds, 10) || 1),
+                  time: typeof s.time === 'string' ? s.time : '',
+                  note: typeof s.note === 'string' ? s.note : '',
+                  done: s.done !== false
+                }))
+              : [];
+          }
+        }
+
+        return base;
+      }
+
+      function loadAll() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') allData = parsed;
+          }
+        } catch (err) {
+          allData = {};
+          showToast('Data tersimpan tidak dapat dibaca, memulai data bersih.');
+        }
+      }
+
+      function getDay(key) {
+        if (!allData[key]) {
+          allData[key] = createEmptyDay();
+        } else {
+          allData[key] = normalizeDay(allData[key]);
+        }
+        return allData[key];
+      }
+
+      function saveAll(showFlash = true) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
+          if (showFlash) {
+            const el = document.getElementById('save-status');
+            const txt = document.getElementById('save-status-text');
+            el.classList.add('is-saving');
+            txt.textContent = 'Menyimpan...';
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+              el.classList.remove('is-saving');
+              txt.textContent = 'Tersimpan otomatis ✓';
+            }, 500);
+          }
+        } catch (err) {
+          showToast('Penyimpanan penuh atau tidak tersedia.');
+        }
+      }
+
+      /* =================================================================
+         PERHITUNGAN STATISTIK
+         ================================================================= */
+      function computeReligiStats(day) {
+        let done = day.tahajud.done ? 1 : 0;
+        PRAYERS.forEach((p) => {
+          const e = day.prayers[p.id];
+          if (e.wajib) done += 1;
+          if (e.sunnahBefore) done += 1;
+          if (e.sunnahAfter) done += 1;
+          if (e.mengaji) done += 1;
+        });
+        const total = 21;
+        return { done, total, pct: Math.round((done / total) * 100) };
+      }
+
+      function computeSportStats(day) {
+        const pushup = day.olahraga.pushup;
+        const plank = day.olahraga.plank;
+
+        const pushupReps = pushup.sessions.reduce((sum, s) => sum + (s.reps * s.sets), 0);
+        const pushupLastTime = pushup.sessions.length > 0 ? pushup.sessions[pushup.sessions.length - 1].time : '';
+        const pushupDone = pushup.done || pushup.sessions.some((s) => s.done);
+
+        const plankSeconds = plank.sessions.reduce((sum, s) => sum + s.seconds, 0);
+        const plankLastTime = plank.sessions.length > 0 ? plank.sessions[plank.sessions.length - 1].time : '';
+        const plankDone = plank.done || plank.sessions.some((s) => s.done);
+
+        const doneCount = (pushupDone ? 1 : 0) + (plankDone ? 1 : 0);
+        return {
+          pushupDone, pushupReps, pushupLastTime, pushupCount: pushup.sessions.length,
+          plankDone, plankSeconds, plankLastTime, plankCount: plank.sessions.length,
+          doneCount, hasAny: doneCount > 0 || pushup.sessions.length > 0 || plank.sessions.length > 0
+        };
+      }
+
+      /* =================================================================
+         ROUTING SPA (#beranda & #olahraga)
+         ================================================================= */
+      function navigateTo(route, updateHash = true) {
+        currentRoute = route === 'olahraga' ? 'olahraga' : 'beranda';
+        const isBeranda = currentRoute === 'beranda';
+
+        document.getElementById('page-beranda').classList.toggle('is-hidden', !isBeranda);
+        document.getElementById('page-olahraga').classList.toggle('is-hidden', isBeranda);
+        document.getElementById('nav-beranda').classList.toggle('is-active', isBeranda);
+        document.getElementById('nav-olahraga').classList.toggle('is-active', !isBeranda);
+
+        if (updateHash && window.location.hash !== `#${currentRoute}`) {
+          window.location.hash = `#${currentRoute}`;
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderCurrentPage();
+      }
+
+      function syncRouteFromHash() {
+        const hash = window.location.hash.replace('#', '').toLowerCase();
+        navigateTo(hash === 'olahraga' ? 'olahraga' : 'beranda', false);
+      }
+
+      /* =================================================================
+         RENDER HEADER & RINGKASAN
+         ================================================================= */
+      function renderHeader() {
+        const todayKey = toDateKey(new Date());
+        document.getElementById('date-picker').value = selectedDate;
+        const label = formatDateIndo(selectedDate);
+        document.getElementById('active-date-label').textContent = selectedDate === todayKey ? `${label} (Hari Ini)` : label;
+        document.getElementById('sport-date-subtitle').textContent = `Catatan olahraga untuk ${label}`;
+        document.getElementById('reset-desc').textContent = `Kosongkan data untuk ${label}`;
+      }
+
+      function renderBerandaSummary() {
+        const day = getDay(selectedDate);
+        const rel = computeReligiStats(day);
+        const sp = computeSportStats(day);
+        const tDone = day.targets.filter((t) => t.done).length;
+        const tTotal = day.targets.length;
+
+        document.getElementById('beranda-religi-pct').textContent = `${rel.pct}%`;
+        document.getElementById('beranda-religi-fill').style.width = `${rel.pct}%`;
+        document.getElementById('beranda-religi-bar').setAttribute('aria-valuenow', String(rel.pct));
+        document.getElementById('beranda-religi-sub').textContent = `${rel.done} dari ${rel.total} item religi selesai`;
+
+        document.getElementById('kpi-religi').textContent = `${rel.done}/${rel.total}`;
+        document.getElementById('kpi-olahraga').textContent = `${sp.doneCount}/2`;
+        document.getElementById('kpi-target').textContent = `${tDone}/${tTotal}`;
+
+        // Update kartu preview Olahraga
+        const spBadge = document.getElementById('preview-sport-badge');
+        spBadge.textContent = `${sp.doneCount}/2 selesai`;
+        spBadge.className = 'badge tabular' + (sp.doneCount === 2 ? ' badge-success' : '');
+
+        document.getElementById('preview-pushup-box').classList.toggle('is-done', sp.pushupDone);
+        const puStatus = document.getElementById('preview-pushup-status');
+        puStatus.textContent = sp.pushupDone ? '✓ Selesai' : 'Belum';
+        puStatus.className = 'badge ' + (sp.pushupDone ? 'badge-success' : 'badge-muted');
+        document.getElementById('preview-pushup-meta').textContent =
+          `${sp.pushupReps} repetisi · ${sp.pushupLastTime ? 'jam ' + sp.pushupLastTime : 'belum ada jam'}`;
+
+        document.getElementById('preview-plank-box').classList.toggle('is-done', sp.plankDone);
+        const plStatus = document.getElementById('preview-plank-status');
+        plStatus.textContent = sp.plankDone ? '✓ Selesai' : 'Belum';
+        plStatus.className = 'badge ' + (sp.plankDone ? 'badge-success' : 'badge-muted');
+        document.getElementById('preview-plank-meta').textContent =
+          `${formatDuration(sp.plankSeconds)} · ${sp.plankLastTime ? 'jam ' + sp.plankLastTime : 'belum ada jam'}`;
+      }
+
+      /* =================================================================
+         RENDER KOLOM RELIGI
+         ================================================================= */
+      function renderReligi() {
+        const list = document.getElementById('religi-list');
+        list.innerHTML = '';
+        const day = getDay(selectedDate);
+        const rel = computeReligiStats(day);
+
+        const badge = document.getElementById('religi-badge');
+        badge.textContent = `${rel.done}/${rel.total}`;
+        badge.className = 'badge tabular' + (rel.done === rel.total ? ' badge-success' : '');
+
+        // 1. Sholat Tahajud
+        const tCard = document.createElement('article');
+        tCard.className = 'prayer-card tahajud-card' + (day.tahajud.done ? ' is-complete' : '');
+
+        const tTop = document.createElement('div');
+        tTop.className = 'prayer-top';
+        tTop.appendChild(createCheckbox('chk-tahajud', day.tahajud.done, 'Sholat Tahajud', 'Ibadah malam', (checked) => {
+          day.tahajud.done = checked;
+          tCard.classList.toggle('is-complete', checked);
+          saveAll();
+          renderBerandaSummary();
+          renderHistory7();
+        }));
+
+        const tTimeGroup = document.createElement('div');
+        tTimeGroup.className = 'time-inline-group';
+        const tTimeLabel = document.createElement('label');
+        tTimeLabel.htmlFor = 'tahajud-time';
+        tTimeLabel.className = 'field-hint';
+        tTimeLabel.style.margin = '0';
+        tTimeLabel.textContent = 'Jam (mis. 03:30)';
+
+        const tTimeInput = document.createElement('input');
+        tTimeInput.type = 'time';
+        tTimeInput.id = 'tahajud-time';
+        tTimeInput.className = 'time-input';
+        tTimeInput.value = day.tahajud.time;
+        tTimeInput.addEventListener('input', (e) => {
+          day.tahajud.time = e.target.value;
+          saveAll();
+        });
+
+        const tNowBtn = document.createElement('button');
+        tNowBtn.type = 'button';
+        tNowBtn.className = 'btn btn-sm btn-soft';
+        tNowBtn.textContent = 'Sekarang';
+        tNowBtn.addEventListener('click', () => {
+          const nowStr = getNowTimeHHMM();
+          tTimeInput.value = nowStr;
+          day.tahajud.time = nowStr;
+          saveAll();
+          showToast(`Jam Tahajud diisi: ${nowStr}`);
+        });
+
+        tTimeGroup.appendChild(tTimeLabel);
+        tTimeGroup.appendChild(tTimeInput);
+        tTimeGroup.appendChild(tNowBtn);
+        tTop.appendChild(tTimeGroup);
+
+        const tNoteWrap = document.createElement('div');
+        tNoteWrap.style.marginTop = '9px';
+        const tNoteLabel = document.createElement('label');
+        tNoteLabel.className = 'field-label';
+        tNoteLabel.htmlFor = 'tahajud-note';
+        tNoteLabel.textContent = 'Catatan / Jumlah rakaat (opsional)';
+        const tNoteInput = document.createElement('input');
+        tNoteInput.type = 'text';
+        tNoteInput.id = 'tahajud-note';
+        tNoteInput.className = 'input';
+        tNoteInput.placeholder = 'Mis. 4 rakaat + witir 1 rakaat';
+        tNoteInput.value = day.tahajud.note;
+        tNoteInput.addEventListener('input', (e) => {
+          day.tahajud.note = e.target.value;
+          saveAll();
+        });
+        tNoteWrap.appendChild(tNoteLabel);
+        tNoteWrap.appendChild(tNoteInput);
+
+        tCard.appendChild(tTop);
+        tCard.appendChild(tNoteWrap);
+        list.appendChild(tCard);
+
+        // 2. Sholat 5 Waktu (Wajib + Sunnah Sebelum + Sunnah Sesudah + Mengaji)
+        PRAYERS.forEach((p) => {
+          const e = day.prayers[p.id];
+          const isAllDone = () => e.wajib && e.sunnahBefore && e.sunnahAfter && e.mengaji;
+
+          const card = document.createElement('article');
+          card.className = 'prayer-card' + (isAllDone() ? ' is-complete' : '');
+
+          const syncCard = () => {
+            card.classList.toggle('is-complete', isAllDone());
+            const relNow = computeReligiStats(day);
+            badge.textContent = `${relNow.done}/${relNow.total}`;
+            badge.className = 'badge tabular' + (relNow.done === relNow.total ? ' badge-success' : '');
+            renderBerandaSummary();
+            renderHistory7();
+          };
+
+          const top = document.createElement('div');
+          top.className = 'prayer-top';
+          top.appendChild(createCheckbox(`chk-wajib-${p.id}`, e.wajib, `Sholat ${p.name}`, '', (checked) => {
+            e.wajib = checked;
+            saveAll();
+            syncCard();
+          }));
+
+          const timeGroup = document.createElement('div');
+          timeGroup.className = 'time-inline-group';
+          const tLabel = document.createElement('label');
+          tLabel.htmlFor = `time-${p.id}`;
+          tLabel.className = 'field-hint';
+          tLabel.style.margin = '0';
+          tLabel.textContent = 'Jam';
+
+          const tInput = document.createElement('input');
+          tInput.type = 'time';
+          tInput.id = `time-${p.id}`;
+          tInput.className = 'time-input';
+          tInput.value = e.time;
+          tInput.addEventListener('input', (ev) => {
+            e.time = ev.target.value;
+            saveAll();
+          });
+
+          const nowBtn = document.createElement('button');
+          nowBtn.type = 'button';
+          nowBtn.className = 'btn btn-sm btn-soft';
+          nowBtn.textContent = 'Sekarang';
+          nowBtn.addEventListener('click', () => {
+            const nowStr = getNowTimeHHMM();
+            tInput.value = nowStr;
+            e.time = nowStr;
+            saveAll();
+          });
+
+          timeGroup.appendChild(tLabel);
+          timeGroup.appendChild(tInput);
+          timeGroup.appendChild(nowBtn);
+          top.appendChild(timeGroup);
+
+          // Sunnah Sebelum & Sesudah (WAJIB ada untuk kelima waktu)
+          const sunnahGrid = document.createElement('div');
+          sunnahGrid.className = 'sunnah-grid';
+
+          const bBox = document.createElement('div');
+          bBox.className = 'sunnah-box' + (e.sunnahBefore ? ' is-checked' : '');
+          bBox.appendChild(createCheckbox(`chk-sb-${p.id}`, e.sunnahBefore, 'Sunnah Sebelum', p.beforeDesc, (checked) => {
+            e.sunnahBefore = checked;
+            bBox.classList.toggle('is-checked', checked);
+            saveAll();
+            syncCard();
+          }));
+
+          const aBox = document.createElement('div');
+          aBox.className = 'sunnah-box' + (e.sunnahAfter ? ' is-checked' : '');
+          aBox.appendChild(createCheckbox(`chk-sa-${p.id}`, e.sunnahAfter, 'Sunnah Sesudah', p.afterDesc, (checked) => {
+            e.sunnahAfter = checked;
+            aBox.classList.toggle('is-checked', checked);
+            saveAll();
+            syncCard();
+          }));
+
+          sunnahGrid.appendChild(bBox);
+          sunnahGrid.appendChild(aBox);
+
+          // Mengaji setelah sholat + keterangan
+          const mgBox = document.createElement('div');
+          mgBox.className = 'mengaji-box' + (e.mengaji ? ' is-checked' : '');
+          mgBox.appendChild(createCheckbox(`chk-mg-${p.id}`, e.mengaji, `Mengaji setelah ${p.name}`, '', (checked) => {
+            e.mengaji = checked;
+            mgBox.classList.toggle('is-checked', checked);
+            saveAll();
+            syncCard();
+          }));
+
+          const mgLabel = document.createElement('label');
+          mgLabel.className = 'sr-only';
+          mgLabel.htmlFor = `mg-note-${p.id}`;
+          mgLabel.textContent = `Keterangan mengaji setelah ${p.name}`;
+
+          const mgInput = document.createElement('input');
+          mgInput.type = 'text';
+          mgInput.id = `mg-note-${p.id}`;
+          mgInput.className = 'input';
+          mgInput.placeholder = 'Keterangan: mis. QS. Yasin 1–20 / Juz 1 hal. 4';
+          mgInput.value = e.mengajiNote;
+          mgInput.addEventListener('input', (ev) => {
+            e.mengajiNote = ev.target.value;
+            saveAll();
+          });
+
+          mgBox.appendChild(mgLabel);
+          mgBox.appendChild(mgInput);
+
+          card.appendChild(top);
+          card.appendChild(sunnahGrid);
+          card.appendChild(mgBox);
+          list.appendChild(card);
+        });
+      }
+
+      /* =================================================================
+         RENDER BELAJAR AGAMA & TARGET
+         ================================================================= */
+      function renderStudyList() {
+        const list = document.getElementById('study-list');
+        list.innerHTML = '';
+        const day = getDay(selectedDate);
+        const doneCount = day.studyItems.filter((i) => i.done).length;
+        const badge = document.getElementById('study-badge');
+        badge.textContent = `${doneCount}/${day.studyItems.length} selesai`;
+        badge.className = 'badge tabular' + (day.studyItems.length > 0 && doneCount === day.studyItems.length ? ' badge-success' : '');
+
+        if (day.studyItems.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-box';
+          empty.textContent = 'Belum ada catatan belajar agama hari ini.';
+          list.appendChild(empty);
+          return;
+        }
+
+        day.studyItems.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'list-item' + (item.done ? ' is-checked' : '');
+
+          const top = document.createElement('div');
+          top.className = 'list-item-top';
+          top.appendChild(createCheckbox(`chk-st-${item.id}`, item.done, item.title, '', (checked) => {
+            item.done = checked;
+            card.classList.toggle('is-checked', checked);
+            saveAll();
+            renderStudyList();
+          }));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'mini-icon-btn is-delete';
+          delBtn.title = 'Hapus materi';
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', () => {
+            day.studyItems = day.studyItems.filter((x) => x.id !== item.id);
+            saveAll();
+            renderStudyList();
+            showToast('Materi belajar dihapus.');
+          });
+          top.appendChild(delBtn);
+          card.appendChild(top);
+
+          if (item.source || (item.duration && parseInt(item.duration, 10) > 0)) {
+            const meta = document.createElement('div');
+            meta.className = 'list-meta';
+            if (item.source) {
+              const s = document.createElement('span');
+              s.className = 'badge';
+              s.textContent = item.source;
+              meta.appendChild(s);
+            }
+            if (item.duration && parseInt(item.duration, 10) > 0) {
+              const d = document.createElement('span');
+              d.className = 'badge badge-muted tabular';
+              d.textContent = `${parseInt(item.duration, 10)} mnt`;
+              meta.appendChild(d);
+            }
+            card.appendChild(meta);
+          }
+
+          if (item.note) {
+            const note = document.createElement('p');
+            note.className = 'list-note';
+            note.textContent = item.note;
+            card.appendChild(note);
+          }
+
+          list.appendChild(card);
+        });
+      }
+
+      function renderTargetsAndNote() {
+        const day = getDay(selectedDate);
+        document.getElementById('daily-note').value = day.note;
+
+        const list = document.getElementById('target-list');
+        list.innerHTML = '';
+
+        day.targets.forEach((t) => {
+          const row = document.createElement('div');
+          row.className = 'list-item' + (t.done ? ' is-checked' : '');
+          row.style.padding = '8px 10px';
+
+          const top = document.createElement('div');
+          top.className = 'list-item-top';
+          top.style.alignItems = 'center';
+          top.appendChild(createCheckbox(`chk-tg-${t.id}`, t.done, t.text, '', (checked) => {
+            t.done = checked;
+            row.classList.toggle('is-checked', checked);
+            saveAll();
+            renderBerandaSummary();
+          }));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'mini-icon-btn is-delete';
+          delBtn.title = 'Hapus target';
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', () => {
+            day.targets = day.targets.filter((x) => x.id !== t.id);
+            saveAll();
+            renderTargetsAndNote();
+            renderBerandaSummary();
+          });
+          top.appendChild(delBtn);
+          row.appendChild(top);
+          list.appendChild(row);
+        });
+      }
+
+      /* =================================================================
+         RENDER GRAFIK 7 HARI (BERANDA)
+         ================================================================= */
+      function renderHistory7() {
+        const chart = document.getElementById('history-chart-7');
+        chart.innerHTML = '';
+
+        for (let i = 6; i >= 0; i--) {
+          const key = addDays(selectedDate, -i);
+          const day = allData[key] ? normalizeDay(allData[key]) : createEmptyDay();
+          const rel = computeReligiStats(day);
+          const sp = computeSportStats(day);
+          const bl = computeBelajarStats(day);
+
+          let heightPct = rel.pct;
+          let labelVal = `${rel.pct}%`;
+          if (chartTab === 'olahraga') {
+            heightPct = Math.round((sp.doneCount / 2) * 100);
+            labelVal = `${sp.doneCount}/2`;
+          } else if (chartTab === 'belajar') {
+            heightPct = Math.min(100, bl.totalCount * 25);
+            labelVal = `${bl.totalCount}`;
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chart-col' + (key === selectedDate ? ' is-selected' : '');
+          btn.title = `Buka ${formatDateIndo(key)}`;
+          btn.addEventListener('click', () => {
+            selectedDate = key;
+            renderCurrentPage();
+          });
+
+          const pct = document.createElement('span');
+          pct.className = 'chart-pct tabular';
+          pct.textContent = labelVal;
+
+          const track = document.createElement('div');
+          track.className = 'chart-track';
+          const fill = document.createElement('div');
+          fill.className = 'chart-fill';
+          fill.style.height = `${heightPct}%`;
+          track.appendChild(fill);
+
+          const dateEl = document.createElement('span');
+          dateEl.className = 'chart-date';
+          dateEl.textContent = formatDateCompact(key);
+
+          btn.appendChild(pct);
+          btn.appendChild(track);
+          btn.appendChild(dateEl);
+          chart.appendChild(btn);
+        }
+      }
+
+      /* =================================================================
+         RENDER HALAMAN BELAJAR (#belajar)
+         ================================================================= */
+      function renderBelajarPage() {
+        const day = getDay(selectedDate);
+        const bl = computeBelajarStats(day);
+
+        document.getElementById('belajar-kpi-total').textContent = `${bl.totalCount} materi`;
+        document.getElementById('belajar-kpi-done').textContent = `${bl.totalDone}/${bl.totalCount}`;
+        document.getElementById('belajar-kpi-dur').textContent = `${bl.totalDur} mnt`;
+
+        // Filter visibilitas 2 bagian
+        document.getElementById('section-belajar-agama').classList.toggle('is-hidden', belajarFilter === 'umum');
+        document.getElementById('section-belajar-umum').classList.toggle('is-hidden', belajarFilter === 'agama');
+
+        // Chip saran nama ilmu
+        const chipWrap = document.getElementById('umum-chips');
+        chipWrap.innerHTML = '';
+        getFieldSuggestions().forEach((name) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn';
+          btn.textContent = name;
+          btn.addEventListener('click', () => {
+            document.getElementById('umum-field').value = name;
+            document.getElementById('umum-topic').focus();
+          });
+          chipWrap.appendChild(btn);
+        });
+
+        // Badge & List Belajar Agama
+        const aBadge = document.getElementById('agama-badge');
+        aBadge.textContent = `${bl.agamaDone}/${bl.agamaCount} selesai`;
+        aBadge.className = 'badge tabular' + (bl.agamaCount > 0 && bl.agamaDone === bl.agamaCount ? ' badge-success' : '');
+
+        const aList = document.getElementById('agama-list');
+        aList.innerHTML = '';
+        if (day.belajar.agama.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-box';
+          empty.textContent = 'Belum ada catatan Belajar Agama hari ini.';
+          aList.appendChild(empty);
+        } else {
+          day.belajar.agama.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'list-item' + (item.done ? ' is-checked' : '');
+            const top = document.createElement('div');
+            top.className = 'list-item-top';
+            top.appendChild(createCheckbox(`chk-ag-${item.id}`, item.done, item.title, '', (checked) => {
+              item.done = checked;
+              saveAll();
+              renderBelajarPage();
+              renderBerandaSummary();
+            }));
+
+            const act = document.createElement('div');
+            if (pendingDelete.type === 'agama' && pendingDelete.id === item.id) {
+              act.className = 'inline-confirm';
+              const y = document.createElement('button');
+              y.type = 'button'; y.className = 'btn btn-danger btn-sm'; y.textContent = 'Hapus?';
+              y.addEventListener('click', () => {
+                day.belajar.agama = day.belajar.agama.filter((x) => x.id !== item.id);
+                pendingDelete = { type: null, id: null };
+                saveAll(); renderBelajarPage(); renderBerandaSummary();
+                showToast('Catatan Belajar Agama dihapus.');
+              });
+              const n = document.createElement('button');
+              n.type = 'button'; n.className = 'btn btn-sm'; n.textContent = 'Batal';
+              n.addEventListener('click', () => { pendingDelete = { type: null, id: null }; renderBelajarPage(); });
+              act.appendChild(y); act.appendChild(n);
+            } else {
+              const del = document.createElement('button');
+              del.type = 'button'; del.className = 'mini-icon-btn is-delete'; del.textContent = '✕'; del.title = 'Hapus';
+              del.addEventListener('click', () => { pendingDelete = { type: 'agama', id: item.id }; renderBelajarPage(); });
+              act.appendChild(del);
+            }
+            top.appendChild(act);
+            card.appendChild(top);
+
+            const meta = document.createElement('div');
+            meta.className = 'list-meta';
+            if (item.category) {
+              const c = document.createElement('span'); c.className = 'badge'; c.textContent = item.category; meta.appendChild(c);
+            }
+            if (item.source) {
+              const s = document.createElement('span'); s.className = 'badge badge-muted'; s.textContent = item.source; meta.appendChild(s);
+            }
+            if (item.time) {
+              const t = document.createElement('span'); t.className = 'badge tabular'; t.textContent = `Jam ${item.time}`; meta.appendChild(t);
+            }
+            if (item.duration && parseInt(item.duration, 10) > 0) {
+              const d = document.createElement('span'); d.className = 'badge badge-muted tabular'; d.textContent = `${parseInt(item.duration, 10)} mnt`; meta.appendChild(d);
+            }
+            card.appendChild(meta);
+
+            if (item.note) {
+              const nt = document.createElement('p'); nt.className = 'list-note'; nt.textContent = item.note; card.appendChild(nt);
+            }
+            aList.appendChild(card);
+          });
+        }
+
+        // Badge & List Ilmu Lainnya
+        const uBadge = document.getElementById('umum-badge');
+        uBadge.textContent = `${bl.umumDone}/${bl.umumCount} selesai`;
+        uBadge.className = 'badge tabular' + (bl.umumCount > 0 && bl.umumDone === bl.umumCount ? ' badge-success' : '');
+
+        const uList = document.getElementById('umum-list');
+        uList.innerHTML = '';
+        if (day.belajar.umum.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-box';
+          empty.textContent = 'Belum ada catatan Ilmu Lainnya hari ini.';
+          uList.appendChild(empty);
+        } else {
+          day.belajar.umum.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'list-item' + (item.done ? ' is-checked' : '');
+            const top = document.createElement('div');
+            top.className = 'list-item-top';
+            const titleText = item.topic ? `${item.field}: ${item.topic}` : item.field;
+            top.appendChild(createCheckbox(`chk-um-${item.id}`, item.done, titleText, '', (checked) => {
+              item.done = checked;
+              saveAll();
+              renderBelajarPage();
+              renderBerandaSummary();
+            }));
+
+            const act = document.createElement('div');
+            if (pendingDelete.type === 'umum' && pendingDelete.id === item.id) {
+              act.className = 'inline-confirm';
+              const y = document.createElement('button');
+              y.type = 'button'; y.className = 'btn btn-danger btn-sm'; y.textContent = 'Hapus?';
+              y.addEventListener('click', () => {
+                day.belajar.umum = day.belajar.umum.filter((x) => x.id !== item.id);
+                pendingDelete = { type: null, id: null };
+                saveAll(); renderBelajarPage(); renderBerandaSummary();
+                showToast('Catatan ilmu dihapus.');
+              });
+              const n = document.createElement('button');
+              n.type = 'button'; n.className = 'btn btn-sm'; n.textContent = 'Batal';
+              n.addEventListener('click', () => { pendingDelete = { type: null, id: null }; renderBelajarPage(); });
+              act.appendChild(y); act.appendChild(n);
+            } else {
+              const del = document.createElement('button');
+              del.type = 'button'; del.className = 'mini-icon-btn is-delete'; del.textContent = '✕'; del.title = 'Hapus';
+              del.addEventListener('click', () => { pendingDelete = { type: 'umum', id: item.id }; renderBelajarPage(); });
+              act.appendChild(del);
+            }
+            top.appendChild(act);
+            card.appendChild(top);
+
+            const meta = document.createElement('div');
+            meta.className = 'list-meta';
+            const f = document.createElement('span'); f.className = 'badge badge-success'; f.textContent = item.field; meta.appendChild(f);
+            if (item.time) {
+              const t = document.createElement('span'); t.className = 'badge tabular'; t.textContent = `Jam ${item.time}`; meta.appendChild(t);
+            }
+            if (item.duration && parseInt(item.duration, 10) > 0) {
+              const d = document.createElement('span'); d.className = 'badge badge-muted tabular'; d.textContent = `${parseInt(item.duration, 10)} mnt`; meta.appendChild(d);
+            }
+            card.appendChild(meta);
+
+            if (item.note) {
+              const nt = document.createElement('p'); nt.className = 'list-note'; nt.textContent = item.note; card.appendChild(nt);
+            }
+            uList.appendChild(card);
+          });
+        }
+
+        // Grafik & Tabel Riwayat Belajar 7 Hari
+        const chart = document.getElementById('belajar-chart-7');
+        chart.innerHTML = '';
+        const tbody = document.getElementById('belajar-history-tbody');
+        tbody.innerHTML = '';
+
+        let maxCount = 1;
+        const rows = [];
+        for (let i = 6; i >= 0; i--) {
+          const key = addDays(selectedDate, -i);
+          const d = allData[key] ? normalizeDay(allData[key]) : createEmptyDay();
+          const st = computeBelajarStats(d);
+          if (st.agamaCount > maxCount) maxCount = st.agamaCount;
+          if (st.umumCount > maxCount) maxCount = st.umumCount;
+          rows.push({ key, st });
+        }
+
+        rows.forEach(({ key, st }) => {
+          const col = document.createElement('button');
+          col.type = 'button';
+          col.className = 'chart-col' + (key === selectedDate ? ' is-selected' : '');
+          col.addEventListener('click', () => { selectedDate = key; renderCurrentPage(); });
+
+          const pct = document.createElement('span');
+          pct.className = 'chart-pct tabular';
+          pct.textContent = `${st.totalCount}`;
+
+          const dual = document.createElement('div');
+          dual.className = 'bar-dual-wrap';
+          const b1 = document.createElement('div');
+          b1.className = 'bar-dual bar-agama';
+          b1.style.height = `${Math.round((st.agamaCount / maxCount) * 95)}%`;
+          const b2 = document.createElement('div');
+          b2.className = 'bar-dual bar-umum';
+          b2.style.height = `${Math.round((st.umumCount / maxCount) * 95)}%`;
+          dual.appendChild(b1);
+          dual.appendChild(b2);
+
+          const dt = document.createElement('span');
+          dt.className = 'chart-date';
+          dt.textContent = formatDateCompact(key);
+
+          col.appendChild(pct); col.appendChild(dual); col.appendChild(dt);
+          chart.appendChild(col);
+
+          const tr = document.createElement('tr');
+          tr.className = 'is-clickable' + (key === selectedDate ? ' is-selected' : '');
+          tr.addEventListener('click', () => { selectedDate = key; renderCurrentPage(); });
+          tr.innerHTML = `<td style="font-weight:700;">${formatDateCompact(key)}</td>
+            <td class="tabular">${st.agamaCount} materi (${st.agamaDone} selesai)</td>
+            <td class="tabular">${st.umumCount} materi (${st.umumDone} selesai)</td>
+            <td class="tabular">${st.totalDur} mnt</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+      }
+
+      /* =================================================================
+         RENDER HALAMAN OLAHRAGA
+         ================================================================= */
+      function renderSportPage() {
+        const day = getDay(selectedDate);
+        const sp = computeSportStats(day);
+
+        document.getElementById('sport-kpi-status').textContent = `${sp.doneCount}/2 selesai`;
+        document.getElementById('sport-kpi-pushup').textContent = `${sp.pushupReps} repetisi`;
+        document.getElementById('sport-kpi-plank').textContent = formatDuration(sp.plankSeconds);
+
+        // Toggle Push Up
+        const puSlot = document.getElementById('pushup-main-check-slot');
+        puSlot.innerHTML = '';
+        puSlot.appendChild(createCheckbox('chk-main-pushup', sp.pushupDone, 'Selesai Push Up', '', (checked) => {
+          day.olahraga.pushup.done = checked;
+          saveAll();
+          renderSportPage();
+          renderBerandaSummary();
+        }));
+        document.getElementById('pushup-toggle-bar').classList.toggle('is-done', sp.pushupDone);
+        const puDoneBadge = document.getElementById('pushup-done-badge');
+        puDoneBadge.textContent = sp.pushupDone ? '✓ Selesai' : 'Belum';
+        puDoneBadge.className = 'badge ' + (sp.pushupDone ? 'badge-success' : 'badge-muted');
+        document.getElementById('pushup-count-badge').textContent = `${sp.pushupCount} sesi`;
+
+        // Daftar sesi Push Up
+        const puList = document.getElementById('pushup-session-list');
+        puList.innerHTML = '';
+        if (day.olahraga.pushup.sessions.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-box';
+          empty.textContent = 'Belum ada sesi Push Up tercatat hari ini.';
+          puList.appendChild(empty);
+        } else {
+          day.olahraga.pushup.sessions.forEach((s) => {
+            const card = document.createElement('div');
+            card.className = 'list-item' + (s.done ? ' is-checked' : '');
+            const top = document.createElement('div');
+            top.className = 'list-item-top';
+
+            const labelTxt = `${s.reps * s.sets} repetisi (${s.reps} × ${s.sets} set)`;
+            top.appendChild(createCheckbox(`chk-pu-${s.id}`, s.done, labelTxt, '', (checked) => {
+              s.done = checked;
+              if (!day.olahraga.pushup.sessions.some((x) => x.done)) day.olahraga.pushup.done = false;
+              else day.olahraga.pushup.done = true;
+              saveAll();
+              renderSportPage();
+              renderBerandaSummary();
+            }));
+
+            const actionWrap = document.createElement('div');
+            if (pendingDelete.type === 'pushup' && pendingDelete.id === s.id) {
+              actionWrap.className = 'inline-confirm';
+              const yes = document.createElement('button');
+              yes.type = 'button';
+              yes.className = 'btn btn-danger btn-sm';
+              yes.textContent = 'Hapus?';
+              yes.addEventListener('click', () => {
+                day.olahraga.pushup.sessions = day.olahraga.pushup.sessions.filter((x) => x.id !== s.id);
+                if (day.olahraga.pushup.sessions.length === 0) day.olahraga.pushup.done = false;
+                pendingDelete = { type: null, id: null };
+                saveAll();
+                renderSportPage();
+                renderBerandaSummary();
+                showToast('Sesi Push Up dihapus.');
+              });
+              const no = document.createElement('button');
+              no.type = 'button';
+              no.className = 'btn btn-sm';
+              no.textContent = 'Batal';
+              no.addEventListener('click', () => {
+                pendingDelete = { type: null, id: null };
+                renderSportPage();
+              });
+              actionWrap.appendChild(yes);
+              actionWrap.appendChild(no);
+            } else {
+              const del = document.createElement('button');
+              del.type = 'button';
+              del.className = 'mini-icon-btn is-delete';
+              del.title = 'Hapus sesi';
+              del.textContent = '✕';
+              del.addEventListener('click', () => {
+                pendingDelete = { type: 'pushup', id: s.id };
+                renderSportPage();
+              });
+              actionWrap.appendChild(del);
+            }
+            top.appendChild(actionWrap);
+            card.appendChild(top);
+
+            const meta = document.createElement('div');
+            meta.className = 'list-meta';
+            if (s.time) {
+              const tb = document.createElement('span');
+              tb.className = 'badge tabular';
+              tb.textContent = `Jam ${s.time}`;
+              meta.appendChild(tb);
+            }
+            card.appendChild(meta);
+
+            if (s.note) {
+              const n = document.createElement('p');
+              n.className = 'list-note';
+              n.textContent = s.note;
+              card.appendChild(n);
+            }
+
+            puList.appendChild(card);
+          });
+        }
+
+        // Toggle Plank
+        const plSlot = document.getElementById('plank-main-check-slot');
+        plSlot.innerHTML = '';
+        plSlot.appendChild(createCheckbox('chk-main-plank', sp.plankDone, 'Selesai Plank', '', (checked) => {
+          day.olahraga.plank.done = checked;
+          saveAll();
+          renderSportPage();
+          renderBerandaSummary();
+        }));
+        document.getElementById('plank-toggle-bar').classList.toggle('is-done', sp.plankDone);
+        const plDoneBadge = document.getElementById('plank-done-badge');
+        plDoneBadge.textContent = sp.plankDone ? '✓ Selesai' : 'Belum';
+        plDoneBadge.className = 'badge ' + (sp.plankDone ? 'badge-success' : 'badge-muted');
+        document.getElementById('plank-count-badge').textContent = `${sp.plankCount} sesi`;
+
+        // Daftar sesi Plank
+        const plList = document.getElementById('plank-session-list');
+        plList.innerHTML = '';
+        if (day.olahraga.plank.sessions.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-box';
+          empty.textContent = 'Belum ada sesi Plank tercatat hari ini.';
+          plList.appendChild(empty);
+        } else {
+          day.olahraga.plank.sessions.forEach((s) => {
+            const card = document.createElement('div');
+            card.className = 'list-item' + (s.done ? ' is-checked' : '');
+            const top = document.createElement('div');
+            top.className = 'list-item-top';
+
+            top.appendChild(createCheckbox(`chk-pl-${s.id}`, s.done, formatDuration(s.seconds), '', (checked) => {
+              s.done = checked;
+              if (!day.olahraga.plank.sessions.some((x) => x.done)) day.olahraga.plank.done = false;
+              else day.olahraga.plank.done = true;
+              saveAll();
+              renderSportPage();
+              renderBerandaSummary();
+            }));
+
+            const actionWrap = document.createElement('div');
+            if (pendingDelete.type === 'plank' && pendingDelete.id === s.id) {
+              actionWrap.className = 'inline-confirm';
+              const yes = document.createElement('button');
+              yes.type = 'button';
+              yes.className = 'btn btn-danger btn-sm';
+              yes.textContent = 'Hapus?';
+              yes.addEventListener('click', () => {
+                day.olahraga.plank.sessions = day.olahraga.plank.sessions.filter((x) => x.id !== s.id);
+                if (day.olahraga.plank.sessions.length === 0) day.olahraga.plank.done = false;
+                pendingDelete = { type: null, id: null };
+                saveAll();
+                renderSportPage();
+                renderBerandaSummary();
+                showToast('Sesi Plank dihapus.');
+              });
+              const no = document.createElement('button');
+              no.type = 'button';
+              no.className = 'btn btn-sm';
+              no.textContent = 'Batal';
+              no.addEventListener('click', () => {
+                pendingDelete = { type: null, id: null };
+                renderSportPage();
+              });
+              actionWrap.appendChild(yes);
+              actionWrap.appendChild(no);
+            } else {
+              const del = document.createElement('button');
+              del.type = 'button';
+              del.className = 'mini-icon-btn is-delete';
+              del.title = 'Hapus sesi';
+              del.textContent = '✕';
+              del.addEventListener('click', () => {
+                pendingDelete = { type: 'plank', id: s.id };
+                renderSportPage();
+              });
+              actionWrap.appendChild(del);
+            }
+            top.appendChild(actionWrap);
+            card.appendChild(top);
+
+            const meta = document.createElement('div');
+            meta.className = 'list-meta';
+            if (s.time) {
+              const tb = document.createElement('span');
+              tb.className = 'badge tabular';
+              tb.textContent = `Jam ${s.time}`;
+              meta.appendChild(tb);
+            }
+            card.appendChild(meta);
+
+            if (s.note) {
+              const n = document.createElement('p');
+              n.className = 'list-note';
+              n.textContent = s.note;
+              card.appendChild(n);
+            }
+
+            plList.appendChild(card);
+          });
+        }
+
+        // Riwayat Olahraga 7 Hari
+        const tbody = document.getElementById('sport-history-tbody');
+        tbody.innerHTML = '';
+        for (let i = 0; i < 7; i++) {
+          const key = addDays(selectedDate, -i);
+          const d = allData[key] ? normalizeDay(allData[key]) : createEmptyDay();
+          const st = computeSportStats(d);
+
+          const tr = document.createElement('tr');
+          tr.className = 'is-clickable' + (key === selectedDate ? ' is-selected' : '');
+          tr.addEventListener('click', () => {
+            selectedDate = key;
+            renderCurrentPage();
+          });
+
+          const tdDate = document.createElement('td');
+          tdDate.style.fontWeight = '700';
+          tdDate.textContent = formatDateCompact(key);
+
+          const tdStatus = document.createElement('td');
+          const b = document.createElement('span');
+          b.className = 'badge tabular ' + (st.doneCount === 2 ? 'badge-success' : (st.doneCount === 1 ? '' : 'badge-muted'));
+          b.textContent = `${st.doneCount}/2`;
+          tdStatus.appendChild(b);
+
+          const tdPu = document.createElement('td');
+          tdPu.className = 'tabular';
+          tdPu.textContent = st.pushupReps > 0 ? `${st.pushupReps} rep${st.pushupLastTime ? ' · ' + st.pushupLastTime : ''}` : '—';
+
+          const tdPl = document.createElement('td');
+          tdPl.className = 'tabular';
+          tdPl.textContent = st.plankSeconds > 0 ? `${formatDuration(st.plankSeconds)}${st.plankLastTime ? ' · ' + st.plankLastTime : ''}` : '—';
+
+          tr.appendChild(tdDate);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdPu);
+          tr.appendChild(tdPl);
+          tbody.appendChild(tr);
+        }
+      }
+
+      /* =================================================================
+         TIMER / STOPWATCH PLANK
+         ================================================================= */
+      let timerMode = 'stopwatch'; // 'stopwatch' | 'countdown'
+      let timerTargetSec = 60;
+      let timerElapsedSec = 0;
+      let timerInterval = null;
+
+      function updateTimerUI() {
+        const displaySec = timerMode === 'stopwatch'
+          ? timerElapsedSec
+          : Math.max(0, timerTargetSec - timerElapsedSec);
+        document.getElementById('timer-display').textContent = formatClockMMSS(displaySec);
+
+        const ring = document.getElementById('timer-ring-progress');
+        let ratio = 0;
+        if (timerMode === 'stopwatch') {
+          ratio = (timerElapsedSec % 60) / 60;
+          ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+        } else {
+          ratio = timerTargetSec > 0 ? Math.min(1, timerElapsedSec / timerTargetSec) : 0;
+          ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * ratio);
+        }
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function resetTimer() {
+        stopTimer();
+        timerElapsedSec = 0;
+        document.getElementById('timer-status-text').textContent = 'Siap';
+        updateTimerUI();
+      }
+
+      /* =================================================================
+         RENDER UTAMA & EVENT LISTENERS
+         ================================================================= */
+      function renderCurrentPage() {
+        pendingDelete = { type: null, id: null };
+        renderHeader();
+        if (currentRoute === 'beranda') {
+          renderBerandaSummary();
+          renderReligi();
+          renderTargetsAndNote();
+          renderHistory7();
+        } else if (currentRoute === 'olahraga') {
+          renderSportPage();
+        } else {
+          renderBelajarPage();
+        }
+      }
+
+      function updatePushupCalcHint() {
+        const r = Math.max(0, parseInt(document.getElementById('pushup-reps').value, 10) || 0);
+        const s = Math.max(0, parseInt(document.getElementById('pushup-sets').value, 10) || 0);
+        document.getElementById('pushup-calc-hint').textContent = `Total: ${r * s} repetisi`;
+      }
+
+      function bindEvents() {
+        // Navigasi route
+        document.getElementById('nav-beranda').addEventListener('click', () => navigateTo('beranda'));
+        document.getElementById('nav-olahraga').addEventListener('click', () => navigateTo('olahraga'));
+        document.getElementById('nav-belajar').addEventListener('click', () => navigateTo('belajar'));
+        document.getElementById('btn-back-beranda').addEventListener('click', () => navigateTo('beranda'));
+        document.getElementById('btn-belajar-back').addEventListener('click', () => navigateTo('beranda'));
+        document.getElementById('btn-religi-to-belajar').addEventListener('click', () => navigateTo('belajar'));
+        document.getElementById('kpi-card-religi').addEventListener('click', () => document.getElementById('heading-religi').scrollIntoView({ behavior: 'smooth' }));
+        document.getElementById('kpi-card-olahraga').addEventListener('click', () => navigateTo('olahraga'));
+        document.getElementById('kpi-card-belajar').addEventListener('click', () => navigateTo('belajar'));
+        window.addEventListener('hashchange', syncRouteFromHash);
+
+        // Kartu preview Olahraga & Belajar
+        const previewCard = document.getElementById('sport-preview-card');
+        previewCard.addEventListener('click', () => navigateTo('olahraga'));
+        previewCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigateTo('olahraga'); }
+        });
+
+        const belajarPreview = document.getElementById('belajar-preview-card');
+        belajarPreview.addEventListener('click', () => navigateTo('belajar'));
+        belajarPreview.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigateTo('belajar'); }
+        });
+
+        // Tab Grafik Riwayat Beranda
+        document.querySelectorAll('[data-chart-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            chartTab = btn.dataset.chartTab;
+            document.querySelectorAll('[data-chart-tab]').forEach((b) => b.classList.toggle('is-active', b === btn));
+            renderHistory7();
+          });
+        });
+
+        // Filter halaman Belajar
+        document.querySelectorAll('[data-belajar-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            belajarFilter = btn.dataset.belajarFilter;
+            document.querySelectorAll('[data-belajar-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
+            renderBelajarPage();
+          });
+        });
+        // Form Belajar Agama (#belajar)
+        document.getElementById('btn-agama-now').addEventListener('click', () => {
+          document.getElementById('agama-time').value = getNowTimeHHMM();
+        });
+        document.getElementById('agama-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const titleEl = document.getElementById('agama-title');
+          const title = titleEl.value.trim();
+          if (!title) { showToast('Isi Judul / Materi terlebih dahulu.'); titleEl.focus(); return; }
+          const day = getDay(selectedDate);
+          day.belajar.agama.push({
+            id: uid(),
+            title,
+            category: document.getElementById('agama-category').value,
+            source: document.getElementById('agama-source').value.trim(),
+            time: document.getElementById('agama-time').value || getNowTimeHHMM(),
+            duration: document.getElementById('agama-duration').value.trim(),
+            note: document.getElementById('agama-note').value.trim(),
+            done: false
+          });
+          titleEl.value = '';
+          document.getElementById('agama-source').value = '';
+          document.getElementById('agama-duration').value = '';
+          document.getElementById('agama-note').value = '';
+          saveAll(); renderBelajarPage(); renderBerandaSummary();
+          showToast('Catatan Belajar Agama tersimpan!');
+        });
+
+        // Form Belajar Ilmu Apa Saja (#belajar)
+        document.getElementById('btn-umum-now').addEventListener('click', () => {
+          document.getElementById('umum-time').value = getNowTimeHHMM();
+        });
+        document.getElementById('umum-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fieldEl = document.getElementById('umum-field');
+          const field = fieldEl.value.trim();
+          if (!field) { showToast('Ketik Nama Ilmu / Bidang terlebih dahulu.'); fieldEl.focus(); return; }
+          const day = getDay(selectedDate);
+          day.belajar.umum.push({
+            id: uid(),
+            field,
+            topic: document.getElementById('umum-topic').value.trim(),
+            time: document.getElementById('umum-time').value || getNowTimeHHMM(),
+            duration: document.getElementById('umum-duration').value.trim(),
+            note: document.getElementById('umum-note').value.trim(),
+            done: false
+          });
+          fieldEl.value = '';
+          document.getElementById('umum-topic').value = '';
+          document.getElementById('umum-duration').value = '';
+          document.getElementById('umum-note').value = '';
+          saveAll(); renderBelajarPage(); renderBerandaSummary();
+          showToast(`Catatan ilmu "${field}" tersimpan!`);
+        });
+
+        // Simpan sesi Push Up
+        document.getElementById('pushup-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const reps = Math.max(1, parseInt(document.getElementById('pushup-reps').value, 10) || 1);
+          const sets = Math.max(1, parseInt(document.getElementById('pushup-sets').value, 10) || 1);
+          const time = document.getElementById('pushup-time').value || getNowTimeHHMM();
+          const note = document.getElementById('pushup-note').value.trim();
+
+          const day = getDay(selectedDate);
+          day.olahraga.pushup.sessions.push({ id: uid(), reps, sets, time, note, done: true });
+          day.olahraga.pushup.done = true;
+
+          document.getElementById('pushup-note').value = '';
+          saveAll();
+          renderSportPage();
+          renderBerandaSummary();
+          showToast(`Sesi Push Up (${reps * sets} repetisi) tersimpan!`);
+        });
+
+        // Timer Plank Controls
+        document.getElementById('timer-mode-stopwatch').addEventListener('click', () => {
+          timerMode = 'stopwatch';
+          document.getElementById('timer-mode-stopwatch').classList.add('is-active');
+          document.getElementById('timer-mode-countdown').classList.remove('is-active');
+          resetTimer();
+        });
+        document.getElementById('timer-mode-countdown').addEventListener('click', () => {
+          timerMode = 'countdown';
+          document.getElementById('timer-mode-countdown').classList.add('is-active');
+          document.getElementById('timer-mode-stopwatch').classList.remove('is-active');
+          resetTimer();
+        });
+        document.querySelectorAll('[data-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            timerMode = 'countdown';
+            timerTargetSec = parseInt(btn.dataset.preset, 10);
+            document.getElementById('timer-mode-countdown').classList.add('is-active');
+            document.getElementById('timer-mode-stopwatch').classList.remove('is-active');
+            resetTimer();
+          });
+        });
+        document.getElementById('btn-timer-start').addEventListener('click', () => {
+          if (timerInterval) return;
+          if (timerMode === 'countdown' && timerElapsedSec >= timerTargetSec) timerElapsedSec = 0;
+          document.getElementById('timer-status-text').textContent = 'Berjalan...';
+          timerInterval = setInterval(() => {
+            timerElapsedSec += 1;
+            if (timerMode === 'countdown' && timerElapsedSec >= timerTargetSec) {
+              stopTimer();
+              document.getElementById('timer-status-text').textContent = 'Target Tercapai! 🎉';
+              showToast('Timer Plank selesai! Ketuk "Pakai Durasi & Jam Sekarang".');
+            }
+            updateTimerUI();
+          }, 1000);
+        });
+        document.getElementById('btn-timer-pause').addEventListener('click', () => {
+          stopTimer();
+          document.getElementById('timer-status-text').textContent = 'Dijeda';
+        });
+        document.getElementById('btn-timer-reset').addEventListener('click', resetTimer);
+        document.getElementById('btn-timer-apply').addEventListener('click', () => {
+          const secs = timerElapsedSec > 0 ? timerElapsedSec : (timerMode === 'countdown' ? timerTargetSec : 30);
+          document.getElementById('plank-min').value = String(Math.floor(secs / 60));
+          document.getElementById('plank-sec').value = String(secs % 60);
+          document.getElementById('plank-time').value = getNowTimeHHMM();
+          showToast(`Durasi ${formatDuration(secs)} & jam sekarang terisi.`);
+        });
+
+        // Quick preset form Plank
+        document.querySelectorAll('[data-plank-quick]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const secs = parseInt(btn.dataset.plankQuick, 10);
+            document.getElementById('plank-min').value = String(Math.floor(secs / 60));
+            document.getElementById('plank-sec').value = String(secs % 60);
+          });
+        });
+        document.getElementById('btn-plank-now').addEventListener('click', () => {
+          document.getElementById('plank-time').value = getNowTimeHHMM();
+        });
+
+        // Simpan sesi Plank
+        document.getElementById('plank-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const min = Math.max(0, parseInt(document.getElementById('plank-min').value, 10) || 0);
+          const sec = Math.max(0, parseInt(document.getElementById('plank-sec').value, 10) || 0);
+          const totalSec = min * 60 + sec;
+          if (totalSec <= 0) {
+            showToast('Masukkan durasi Plank minimal 1 detik.');
+            return;
+          }
+          const time = document.getElementById('plank-time').value || getNowTimeHHMM();
+          const note = document.getElementById('plank-note').value.trim();
+
+          const day = getDay(selectedDate);
+          day.olahraga.plank.sessions.push({ id: uid(), seconds: totalSec, time, note, done: true });
+          day.olahraga.plank.done = true;
+
+          document.getElementById('plank-note').value = '';
+          saveAll();
+          renderSportPage();
+          renderBerandaSummary();
+          showToast(`Sesi Plank (${formatDuration(totalSec)}) tersimpan!`);
+        });
+
+        // Modal Pengaturan
+        const modal = document.getElementById('settings-modal');
+        const closeModal = () => {
+          modal.classList.remove('is-open');
+          document.getElementById('reset-step-1').classList.remove('is-hidden');
+          document.getElementById('reset-step-2').classList.add('is-hidden');
+        };
+        document.getElementById('btn-open-settings').addEventListener('click', () => modal.classList.add('is-open'));
+        document.getElementById('btn-close-settings').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        // Reset Hari Ini (2 langkah inline)
+        document.getElementById('btn-reset-ask').addEventListener('click', () => {
+          document.getElementById('reset-step-1').classList.add('is-hidden');
+          document.getElementById('reset-step-2').classList.remove('is-hidden');
+        });
+        document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+          document.getElementById('reset-step-2').classList.add('is-hidden');
+          document.getElementById('reset-step-1').classList.remove('is-hidden');
+        });
+        document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+          allData[selectedDate] = createEmptyDay();
+          saveAll();
+          renderCurrentPage();
+          closeModal();
+          showToast('Data tanggal aktif telah dikosongkan.');
+        });
+
+        // Export JSON
+        document.getElementById('btn-export').addEventListener('click', () => {
+          const payload = { app: 'AZ-TODAY', version: 2, exportedAt: new Date().toISOString(), data: allData };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `az-today-backup-${toDateKey(new Date())}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON berhasil diunduh.');
+        });
+
+        // Import JSON (kompatibel mundur jika file lama belum punya field olahraga)
+        document.getElementById('import-file').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              const imported = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+              if (!imported || typeof imported !== 'object') throw new Error('Invalid JSON');
+              Object.keys(imported).forEach((k) => {
+                if (/^\d{4}-\d{2}-\d{2}$/.test(k)) allData[k] = normalizeDay(imported[k]);
+              });
+              saveAll();
+              renderCurrentPage();
+              closeModal();
+              showToast('Backup JSON berhasil dipulihkan.');
+            } catch (err) {
+              showToast('File JSON tidak valid atau rusak.');
+            } finally {
+              e.target.value = '';
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+      }
+
+      /* =================================================================
+         INISIALISASI
+         ================================================================= */
+      loadAll();
+      bindEvents();
+      document.getElementById('pushup-time').value = getNowTimeHHMM();
+      document.getElementById('plank-time').value = getNowTimeHHMM();
+      document.getElementById('agama-time').value = getNowTimeHHMM();
+      document.getElementById('umum-time').value = getNowTimeHHMM();
+      updatePushupCalcHint();
+      updateTimerUI();
+      syncRouteFromHash();
+    })();
+  </script>
+</body>
+</html>
