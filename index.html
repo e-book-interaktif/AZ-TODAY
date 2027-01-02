@@ -413,6 +413,22 @@
     .badge-out { background: var(--out-soft); color: var(--out-text); border-color: var(--out-border); }
     .badge-muted { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
 
+    /* Delta Pills untuk Perbandingan */
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .delta-up { background: var(--in-soft); color: var(--in-text); border: 1px solid var(--in-border); }
+    .delta-down { background: var(--out-soft); color: var(--out-text); border: 1px solid var(--out-border); }
+    .delta-flat { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -541,15 +557,16 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 3px;
+      max-width: 100%;
     }
 
     .seg-btn {
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
@@ -563,7 +580,7 @@
     }
 
     /* =====================================================================
-       HALAMAN 1: BERANDA (Hanya Ringkasan & Progres)
+       HALAMAN 1: BERANDA
        ===================================================================== */
     .beranda-strip {
       display: flex;
@@ -623,7 +640,7 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       cursor: pointer;
       transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
       min-width: 0;
@@ -758,38 +775,329 @@
     .ratio-in { height: 100%; background: var(--in-bar); transition: width 0.3s ease; }
     .ratio-out { height: 100%; background: var(--out-bar); transition: width 0.3s ease; }
 
-    /* Strip 7 Hari Mini di Beranda */
-    .mini-7-strip {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      padding-top: 6px;
+    /* =====================================================================
+       PANEL PERBANDINGAN, TABEL DETAIL, GRAFIK GANDA & KONSISTENSI
+       ===================================================================== */
+    .cmp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .mini-7-col {
+    .cmp-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .cmp-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .cmp-kpi-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+      .cmp-kpi-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .cmp-kpi-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .cmp-kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cmp-kpi-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cmp-kpi-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cmp-section-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Grafik Scrollable untuk 7/14/30 Hari */
+    .chart-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 10px 10px;
+      margin-bottom: 16px;
+    }
+
+    .chart-bars-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      min-width: max-content;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .chart-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+      flex: 1;
+      min-width: 30px;
     }
 
-    .mini-7-track {
+    .chart-val { font-size: 0.66rem; font-weight: 800; color: var(--azure-dark); white-space: nowrap; }
+
+    .chart-track {
       width: 100%;
       max-width: 28px;
-      height: 36px;
-      border-radius: 7px;
-      background: var(--bg-top);
+      height: 92px;
+      border-radius: 8px;
+      background: #ffffff;
       border: 1px solid var(--border);
       display: flex;
       align-items: flex-end;
       overflow: hidden;
     }
 
-    .mini-7-fill {
+    .chart-fill {
       width: 100%;
       background: linear-gradient(180deg, var(--sky) 0%, var(--azure) 100%);
-      border-radius: 5px 5px 0 0;
+      border-radius: 6px 6px 0 0;
+      transition: height 0.3s ease;
     }
+
+    .dual-bar-track {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      height: 92px;
+      width: 100%;
+      min-width: 26px;
+      padding: 0 2px;
+    }
+
+    .dual-bar {
+      width: 10px;
+      border-radius: 4px 4px 0 0;
+      min-height: 2px;
+      transition: height 0.3s ease;
+    }
+
+    .dual-bar.in { background: var(--in-bar); }
+    .dual-bar.out { background: var(--out-bar); }
+    .dual-bar.pu { background: var(--azure); }
+    .dual-bar.pl { background: var(--sky); }
+
+    .chart-lbl { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-align: center; line-height: 1.2; white-space: nowrap; }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Bar Konsistensi Horizontal */
+    .cons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .cons-grid.cols-2 { grid-template-columns: repeat(2, 1fr); gap: 10px 18px; }
+    }
+
+    .cons-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cons-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cons-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-top);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .cons-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky) 0%, var(--azure) 100%);
+      transition: width 0.3s ease;
+    }
+
+    /* Tabel Perbandingan Responsif */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      background: #ffffff;
+    }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 560px;
+    }
+
+    .cmp-table th,
+    .cmp-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .cmp-table thead th {
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cmp-table tbody tr.is-clickable { cursor: pointer; transition: background 0.14s ease; }
+    .cmp-table tbody tr.is-clickable:hover td { background: var(--surface-soft); }
+    .cmp-table tbody tr.is-today td { background: #f0f9ff; }
+    .cmp-table tbody tr:last-child td { border-bottom: none; }
+
+    .cmp-table tfoot td {
+      background: var(--tint-soft);
+      color: var(--azure-dark);
+      font-weight: 800;
+      border-top: 1.5px solid var(--border-strong);
+      border-bottom: none;
+    }
+
+    .cmp-table th.num,
+    .cmp-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cmp-table th.ctr,
+    .cmp-table td.ctr {
+      text-align: center;
+    }
+
+    .cmp-table tr.row-group td {
+      background: var(--bg-top);
+      color: var(--azure-dark);
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+    }
+
+    .cmp-subpanel {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .cmp-date-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: end;
+    }
+
+    @media (min-width: 640px) {
+      .cmp-date-grid { grid-template-columns: 1fr 1fr auto; }
+    }
+
+    .cmp-quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chk-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-inline input { accent-color: var(--azure); width: 15px; height: 15px; cursor: pointer; }
 
     /* =====================================================================
        CHECKBOX KUSTOM
@@ -858,7 +1166,7 @@
     }
 
     @media (min-width: 960px) {
-      .prayer-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+      .prayer-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
     }
 
     .prayer-card {
@@ -970,37 +1278,6 @@
       border-radius: var(--r-md);
     }
 
-    .chart-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .chart-val { font-size: 0.7rem; font-weight: 800; color: var(--azure-dark); }
-
-    .chart-track {
-      width: 100%;
-      max-width: 34px;
-      height: 92px;
-      border-radius: 9px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-
-    .chart-fill {
-      width: 100%;
-      background: linear-gradient(180deg, var(--sky) 0%, var(--azure) 100%);
-      border-radius: 7px 7px 0 0;
-      transition: height 0.3s ease;
-    }
-
-    .chart-lbl { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-align: center; }
-
-    /* Collapsible */
     details.soft-details {
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
@@ -1070,7 +1347,7 @@
     }
 
     /* =====================================================================
-       HALAMAN 4: AZ MONEY — Bersih, Lega & Simetris
+       HALAMAN 4: AZ MONEY
        ===================================================================== */
     .money-hero {
       background: linear-gradient(135deg, #ffffff 0%, #f4faff 60%, #e6f3ff 100%);
@@ -1093,13 +1370,24 @@
       font-weight: 800;
       line-height: 1.15;
       color: var(--text);
-      margin: 6px 0 14px;
+      margin: 6px 0 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .money-balance.is-negative { color: #be123c; }
+
+    .money-hero-deltas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
 
     .money-summary-split {
       display: grid;
@@ -1143,7 +1431,6 @@
     .split-val.in { color: var(--in-text); }
     .split-val.out { color: var(--out-text); }
 
-    /* Grid 2 Kolom AZ Money Desktop */
     .money-layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -1152,9 +1439,7 @@
     }
 
     @media (min-width: 960px) {
-      .money-layout {
-        grid-template-columns: minmax(320px, 400px) 1fr;
-      }
+      .money-layout { grid-template-columns: minmax(320px, 400px) 1fr; }
     }
 
     .money-left-stack {
@@ -1187,47 +1472,16 @@
       transition: all var(--ease);
     }
 
-    .mtype-btn.in.is-active {
-      background: var(--in-bar);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.24);
-    }
+    .mtype-btn.in.is-active { background: var(--in-bar); color: #ffffff; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.24); }
+    .mtype-btn.out.is-active { background: var(--out-bar); color: #ffffff; box-shadow: 0 3px 10px rgba(244, 63, 94, 0.24); }
 
-    .mtype-btn.out.is-active {
-      background: var(--out-bar);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(244, 63, 94, 0.24);
-    }
+    .money-form { display: flex; flex-direction: column; gap: 12px; }
 
-    .money-form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .rp-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .rp-prefix {
-      position: absolute;
-      left: 13px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      pointer-events: none;
-    }
-
+    .rp-input-wrap { position: relative; display: flex; align-items: center; }
+    .rp-prefix { position: absolute; left: 13px; font-weight: 800; font-size: 0.92rem; color: var(--text-secondary); pointer-events: none; }
     .rp-input-wrap .input { padding-left: 42px; font-weight: 700; }
 
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -1239,35 +1493,23 @@
       cursor: pointer;
       transition: all var(--ease);
     }
-
     .chip:hover { border-color: var(--sky); color: var(--azure); }
     .chip.is-active { background: var(--azure); border-color: transparent; color: #ffffff; }
     .chip.in.is-active { background: var(--in-bar); color: #ffffff; }
     .chip.out.is-active { background: var(--out-bar); color: #ffffff; }
 
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* Ringkasan Kategori */
-    .cat-list { display: flex; flex-direction: column; gap: 10px; }
-    .cat-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .cat-list { display: flex; flex-direction: column; gap: 12px; }
+    .cat-item { display: flex; flex-direction: column; gap: 4px; }
+    .cat-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.83rem; font-weight: 700; }
+    .cat-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: var(--text-muted); }
     .cat-track { width: 100%; height: 7px; border-radius: 999px; background: var(--bg-top); overflow: hidden; }
     .cat-fill { height: 100%; border-radius: 999px; }
     .cat-fill.in { background: var(--in-bar); }
     .cat-fill.out { background: var(--out-bar); }
 
-    /* Riwayat Transaksi Bersih (Tanpa Kotak di Dalam Kotak) */
-    .tx-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .tx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
     .tx-toolbar .input { flex: 1; min-width: 170px; height: 38px; font-size: 0.84rem; }
 
     .tx-date-header {
@@ -1309,47 +1551,11 @@
     .tx-circle.out { background: var(--out-bg); color: var(--out-text); }
 
     .tx-mid { flex: 1; min-width: 0; }
-    .tx-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tx-sub {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 3px;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .tx-cat-pill {
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .tx-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .tx-amount {
-      font-size: 0.92rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
+    .tx-title { font-size: 0.92rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 3px; font-size: 0.75rem; color: var(--text-muted); }
+    .tx-cat-pill { padding: 1px 7px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border); font-weight: 700; color: var(--text-secondary); }
+    .tx-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .tx-amount { font-size: 0.92rem; font-weight: 800; white-space: nowrap; }
     .tx-amount.in { color: var(--in-text); }
     .tx-amount.out { color: var(--out-text); }
 
@@ -1365,14 +1571,7 @@
       border-radius: 8px;
     }
 
-    .inline-del-confirm button {
-      border: none;
-      border-radius: 6px;
-      padding: 3px 7px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .inline-del-confirm button { border: none; border-radius: 6px; padding: 3px 7px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
 
     /* =====================================================================
        MODAL PENGATURAN & TOAST
@@ -1478,7 +1677,7 @@
       </div>
 
       <nav class="nav-desktop" aria-label="Navigasi utama">
-        <button type="button" class="nav-pill" data-nav="beranda">Beranda</button>
+        <button type="button" class="nav-pill is-active" data-nav="beranda">Beranda</button>
         <button type="button" class="nav-pill" data-nav="prayer">Prayer</button>
         <button type="button" class="nav-pill" data-nav="olahraga">Olahraga</button>
         <button type="button" class="nav-pill" data-nav="az-money">AZ Money</button>
@@ -1499,13 +1698,13 @@
     </header>
 
     <!-- =================================================================
-         HALAMAN 1: BERANDA (HANYA RINGKASAN & PROGRES)
+         HALAMAN 1: BERANDA
          ================================================================= -->
     <main id="page-beranda" class="page-view">
       <div class="beranda-strip">
         <div>
           <div class="strip-date" id="beranda-date">Memuat...</div>
-          <div style="font-size:0.78rem; color:var(--text-secondary);">Ringkasan progres harian AZ-TODAY</div>
+          <div style="font-size:0.78rem; color:var(--text-secondary);">Ringkasan progres &amp; perbandingan harian AZ-TODAY</div>
         </div>
         <div class="strip-right">
           <span class="clock-pill tabular" id="beranda-clock">00:00:00</span>
@@ -1513,6 +1712,7 @@
         </div>
       </div>
 
+      <!-- 3 Kartu Ringkasan Utama -->
       <div class="dash-grid">
         <!-- Kartu Prayer -->
         <article class="dash-card" data-nav="prayer" role="button" tabindex="0">
@@ -1538,8 +1738,8 @@
           </div>
 
           <div class="wajib-dots" id="dash-prayer-dots"></div>
-
           <div class="mini-pills" id="dash-prayer-pills"></div>
+          <div id="dash-prayer-cmp" style="display:flex; align-items:center; gap:6px; font-size:0.74rem; color:var(--text-muted);"></div>
 
           <div class="dash-footer">
             <span id="dash-prayer-reset-mini" style="font-weight:600; color:var(--text-muted); font-size:0.74rem;">Auto-reset aktif</span>
@@ -1574,6 +1774,7 @@
           </div>
 
           <div class="card-sub" id="dash-sport-last">Belum ada sesi hari ini</div>
+          <div id="dash-sport-cmp" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:0.74rem; color:var(--text-muted);"></div>
 
           <div class="dash-footer">
             <span style="font-weight:600; color:var(--text-muted); font-size:0.74rem;">Push Up &amp; Timer Plank</span>
@@ -1617,6 +1818,7 @@
             <div class="ratio-in" id="dash-money-ratio-in" style="width:50%;"></div>
             <div class="ratio-out" id="dash-money-ratio-out" style="width:50%;"></div>
           </div>
+          <div id="dash-money-cmp" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:0.74rem; color:var(--text-muted);"></div>
 
           <div class="dash-footer">
             <span style="font-weight:600; color:var(--text-muted); font-size:0.74rem;">Arus kas bulan ini</span>
@@ -1625,13 +1827,96 @@
         </article>
       </div>
 
-      <!-- Strip Ringkasan 7 Hari Prayer -->
-      <section class="card" style="padding:14px 18px; cursor:pointer;" data-nav="prayer" role="button" tabindex="0">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-          <strong style="font-size:0.86rem; color:var(--text);">Ringkasan 7 Hari Prayer</strong>
-          <span style="font-size:0.76rem; font-weight:700; color:var(--azure);">Lihat Detail →</span>
+      <!-- ===============================================================
+           RINGKASAN & PERBANDINGAN DETAIL (Non-navigating Interactive Card)
+           =============================================================== -->
+      <section class="card" id="beranda-compare-section" aria-label="Ringkasan dan Perbandingan Detail">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title">Ringkasan &amp; Perbandingan</h2>
+              <p class="card-sub" id="cmp-window-label">Membandingkan 7 hari terakhir vs 7 hari sebelumnya</p>
+            </div>
+          </div>
+
+          <div class="cmp-controls">
+            <div class="segmented" id="cmp-mod-seg" role="tablist" aria-label="Pilih modul">
+              <button type="button" class="seg-btn is-active" data-mod="all">Semua</button>
+              <button type="button" class="seg-btn" data-mod="prayer">Prayer</button>
+              <button type="button" class="seg-btn" data-mod="olahraga">Olahraga</button>
+              <button type="button" class="seg-btn" data-mod="money">AZ Money</button>
+            </div>
+            <div class="segmented" id="cmp-range-seg" role="tablist" aria-label="Pilih rentang hari">
+              <button type="button" class="seg-btn is-active" data-range="7">7 Hari</button>
+              <button type="button" class="seg-btn" data-range="14">14 Hari</button>
+              <button type="button" class="seg-btn" data-range="30">30 Hari</button>
+            </div>
+          </div>
         </div>
-        <div class="mini-7-strip" id="beranda-mini-7"></div>
+
+        <!-- KPI Perbandingan Periode -->
+        <div id="cmp-kpi-wrap"></div>
+
+        <!-- Grafik Visual Perbandingan -->
+        <div class="cmp-section-title">
+          <span id="cmp-chart-title">Grafik Progres Harian</span>
+          <span style="font-size:0.74rem; font-weight:600; color:var(--text-muted);" id="cmp-chart-hint">Geser ke samping jika rentang panjang</span>
+        </div>
+        <div class="chart-scroll">
+          <div class="chart-bars-row" id="cmp-chart-bars"></div>
+          <div class="chart-legend" id="cmp-chart-legend"></div>
+        </div>
+
+        <!-- Konsistensi Waktu Sholat (Semua & Prayer) -->
+        <div id="cmp-prayer-cons-wrap">
+          <div class="cmp-section-title">
+            <span id="cmp-cons-title">Konsistensi Ibadah</span>
+            <span class="badge tabular" id="cmp-cons-badge">7 hari</span>
+          </div>
+          <div class="cons-grid cols-2" id="cmp-cons-grid"></div>
+        </div>
+
+        <!-- Tabel Perbandingan Harian Detail -->
+        <div class="cmp-section-title">
+          <span>Tabel Perbandingan Harian Detail</span>
+          <label class="chk-inline">
+            <input type="checkbox" id="cmp-hide-empty" />
+            <span>Sembunyikan hari kosong</span>
+          </label>
+        </div>
+        <div class="table-wrap" id="cmp-daily-table-wrap"></div>
+
+        <!-- Sub-panel Bandingkan 2 Tanggal -->
+        <div class="cmp-subpanel">
+          <div class="cmp-section-title">
+            <span>Bandingkan 2 Tanggal</span>
+            <span class="card-sub">Klik baris tabel di atas atau pilih tanggal manual</span>
+          </div>
+
+          <div class="cmp-date-grid">
+            <div>
+              <label class="field-label" for="cmp-date-a">Tanggal A (Utama)</label>
+              <input type="date" id="cmp-date-a" class="input" style="height:40px; font-size:0.85rem;" />
+            </div>
+            <div>
+              <label class="field-label" for="cmp-date-b">Tanggal B (Pembanding)</label>
+              <input type="date" id="cmp-date-b" class="input" style="height:40px; font-size:0.85rem;" />
+            </div>
+            <div class="cmp-quick-btns">
+              <button type="button" class="btn btn-sm btn-soft" id="cmp-btn-today-yest">Hari Ini vs Kemarin</button>
+              <button type="button" class="btn btn-sm" id="cmp-btn-today-7">Hari Ini vs 7 Hari Lalu</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="cmp-two-date-wrap"></div>
+        </div>
       </section>
     </main>
 
@@ -1672,7 +1957,7 @@
           <div id="prayer-list"></div>
         </div>
 
-        <!-- Kolom Kanan: Belajar Agama + Riwayat 7 Hari -->
+        <!-- Kolom Kanan: Belajar Agama + Riwayat 7 Hari + Konsistensi -->
         <div style="display:flex; flex-direction:column; gap:16px;">
           <section class="card">
             <div class="card-head">
@@ -1709,8 +1994,24 @@
             </div>
             <div class="chart-7" id="prayer-chart-7"></div>
           </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Konsistensi per Waktu Sholat (7 Hari)</h2>
+            </div>
+            <div class="cons-grid" id="prayer-cons-7"></div>
+          </section>
         </div>
       </div>
+
+      <!-- Ringkasan Tabel 7 Hari Prayer -->
+      <section class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <h2 class="card-title">Ringkasan Tabel 7 Hari Prayer</h2>
+          <span class="card-sub">Total &amp; rata-rata harian</span>
+        </div>
+        <div class="table-wrap" id="prayer-table-7-wrap"></div>
+      </section>
 
       <!-- Catatan Refleksi / Target Harian (Collapsible) -->
       <details class="soft-details">
@@ -1828,6 +2129,17 @@
         </section>
       </div>
 
+      <!-- Perbandingan 7 Hari Ini vs 7 Hari Sebelumnya -->
+      <section class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Perbandingan 7 Hari Ini vs 7 Hari Sebelumnya</h2>
+            <p class="card-sub">Evaluasi konsistensi dan volume latihan</p>
+          </div>
+        </div>
+        <div class="cmp-kpi-grid" id="sport-cmp-kpi-wrap" style="margin-bottom:0;"></div>
+      </section>
+
       <section class="card">
         <div class="card-head">
           <h2 class="card-title">Riwayat 7 Hari Olahraga</h2>
@@ -1836,12 +2148,14 @@
             <button type="button" class="seg-btn" id="sport-chart-tab-pl">Plank</button>
           </div>
         </div>
-        <div class="chart-7" id="sport-chart-7"></div>
+        <div class="chart-7" id="sport-chart-7" style="margin-bottom:16px;"></div>
+        <div class="cmp-section-title"><span>Tabel Perbandingan Harian 7 Hari</span></div>
+        <div class="table-wrap" id="sport-table-7-wrap"></div>
       </section>
     </main>
 
     <!-- =================================================================
-         HALAMAN 4: AZ MONEY — RAPI, BERSIH & SIMETRIS
+         HALAMAN 4: AZ MONEY
          ================================================================= -->
     <main id="page-az-money" class="page-view is-hidden">
       <div class="page-head">
@@ -1863,6 +2177,7 @@
           <span class="badge tabular" id="money-hero-tx-count">0 transaksi</span>
         </div>
         <div class="money-balance tabular" id="money-hero-balance">Rp 0</div>
+        <div class="money-hero-deltas" id="money-hero-deltas"></div>
 
         <div class="ratio-track" style="height:9px;">
           <div class="ratio-in" id="money-ratio-in" style="width:50%;"></div>
@@ -1899,7 +2214,6 @@
       <!-- Grid 2 Kolom Desktop: Form+Kategori | Riwayat -->
       <div class="money-layout">
         <div class="money-left-stack">
-          <!-- Satu Form Input Terpadu -->
           <section class="card">
             <div class="card-head" style="margin-bottom:12px;">
               <h2 class="card-title">Catat Transaksi</h2>
@@ -1952,7 +2266,7 @@
             </form>
           </section>
 
-          <!-- Ringkasan Kategori -->
+          <!-- Ringkasan Kategori Detail -->
           <section class="card">
             <div class="card-head">
               <h2 class="card-title">Ringkasan Kategori</h2>
@@ -1962,6 +2276,7 @@
               </div>
             </div>
             <div class="cat-list" id="money-cat-list"></div>
+            <div id="money-cat-toggle-wrap" style="margin-top:10px;"></div>
           </section>
         </div>
 
@@ -1988,7 +2303,7 @@
 
   <!-- BOTTOM NAVIGATION (Mobile < 768px) -->
   <nav class="nav-mobile" aria-label="Navigasi bawah">
-    <button type="button" class="nav-mob-btn" data-nav="beranda">
+    <button type="button" class="nav-mob-btn is-active" data-nav="beranda">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
       <span>Beranda</span>
     </button>
@@ -2069,6 +2384,29 @@
       'use strict';
 
       /* =================================================================
+         SAFE STORAGE (fallback in-memory untuk iframe sandboxed)
+         ================================================================= */
+      const memStore = Object.create(null);
+      const safeStorage = {
+        getItem(k) {
+          try {
+            return window.localStorage.getItem(k);
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+          }
+        },
+        setItem(k, v) {
+          memStore[k] = String(v);
+          try {
+            window.localStorage.setItem(k, String(v));
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+      };
+
+      /* =================================================================
          KONSTANTA & UTILITAS
          ================================================================= */
       const STORAGE_KEY = 'az_today_data_v1';
@@ -2089,9 +2427,10 @@
       const pad2 = (n) => String(n).padStart(2, '0');
       const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
       const toDateKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-      const parseDateKey = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+      const parseDateKey = (k) => { const [y, m, d] = String(k).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
       const addDays = (k, n) => { const d = parseDateKey(k); d.setDate(d.getDate() + n); return toDateKey(d); };
       const formatDateShort = (k) => { const d = parseDateKey(k); return `${d.getDate()} ${MONTH_SHORT[d.getMonth()]} ${d.getFullYear()}`; };
+      const formatDateMini = (k) => { const d = parseDateKey(k); return `${DAY_SHORT[d.getDay()]}, ${d.getDate()} ${MONTH_SHORT[d.getMonth()]}`; };
       const formatDateFull = (k) => { const d = parseDateKey(k); return `${DAY_FULL[d.getDay()]}, ${d.getDate()} ${MONTH_SHORT[d.getMonth()]} ${d.getFullYear()}`; };
       const nowHHMM = () => { const n = new Date(); return `${pad2(n.getHours())}:${pad2(n.getMinutes())}`; };
       const nowHHMMSS = () => { const n = new Date(); return `${pad2(n.getHours())}:${pad2(n.getMinutes())}:${pad2(n.getSeconds())}`; };
@@ -2108,8 +2447,23 @@
         return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
 
+      function deltaPill(diff, unitLabel, opts = {}) {
+        const { invert = false, formatVal = null } = opts;
+        const n = Number(diff) || 0;
+        if (Math.abs(n) < 0.0001) {
+          return `<span class="delta-pill delta-flat">• ${unitLabel ? `0${unitLabel}` : 'sama'}</span>`;
+        }
+        const isPos = n > 0;
+        const isGood = invert ? !isPos : isPos;
+        const cls = isGood ? 'delta-up' : 'delta-down';
+        const arrow = isPos ? '▲ +' : '▼ -';
+        const absTxt = formatVal ? formatVal(Math.abs(n)) : String(Math.abs(Math.round(n * 10) / 10));
+        return `<span class="delta-pill ${cls}">${arrow}${absTxt}${unitLabel || ''}</span>`;
+      }
+
       function showToast(msg) {
         const wrap = document.getElementById('toast-wrap');
+        if (!wrap) return;
         const el = document.createElement('div');
         el.className = 'toast';
         el.textContent = msg;
@@ -2126,7 +2480,7 @@
       }
 
       /* =================================================================
-         STATE, MIGRASI & LOCALSTORAGE
+         STATE, MIGRASI & PERSISTENSI
          ================================================================= */
       let state = {
         settings: { rolloverMode: 'midnight', maghribTime: '17:50' },
@@ -2138,12 +2492,19 @@
       let activePrayerKey = '';
       let currentRoute = 'beranda';
 
-      // State UI
+      // UI State
+      let cmpMod = 'all';        // 'all' | 'prayer' | 'olahraga' | 'money'
+      let cmpRange = 7;          // 7 | 14 | 30
+      let cmpHideEmpty = false;
+      let cmpDateA = '';
+      let cmpDateB = '';
+
       let sportChartMetric = 'pushup';
       let moneyPeriod = 'month';
       let moneyFormType = 'income';
       let moneyFormCat = 'Gaji';
       let moneyCatTab = 'expense';
+      let moneyCatShowAll = false;
       let moneyFilterType = 'all';
       let moneySearch = '';
       let pendingDelTxId = null;
@@ -2242,22 +2603,23 @@
       }
 
       function loadState() {
-        try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) mergeData(JSON.parse(raw)); } catch (e) {}
-        LEGACY_KEYS.forEach((k) => { try { const r = localStorage.getItem(k); if (r) mergeData(JSON.parse(r)); } catch (e) {} });
+        try { const raw = safeStorage.getItem(STORAGE_KEY); if (raw) mergeData(JSON.parse(raw)); } catch (e) {}
+        LEGACY_KEYS.forEach((k) => { try { const r = safeStorage.getItem(k); if (r) mergeData(JSON.parse(r)); } catch (e) {} });
       }
 
       function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          document.getElementById('save-status').textContent = `Tersimpan ${nowHHMMSS()}`;
-        } catch (e) {
-          showToast('Penyimpanan browser penuh.');
-        }
+        const ok = safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const stEl = document.getElementById('save-status');
+        if (stEl) stEl.textContent = ok ? `Tersimpan ${nowHHMMSS()}` : `Sesi ${nowHHMMSS()}`;
       }
 
       function getDay(key) {
         if (!state.days[key]) state.days[key] = emptyDay();
         return state.days[key];
+      }
+
+      function peekDay(key) {
+        return state.days[key] ? normalizeDay(state.days[key]) : emptyDay();
       }
 
       /* =================================================================
@@ -2283,7 +2645,8 @@
 
       function checkRollover() {
         const now = new Date();
-        document.getElementById('beranda-clock').textContent = nowHHMMSS();
+        const clockEl = document.getElementById('beranda-clock');
+        if (clockEl) clockEl.textContent = nowHHMMSS();
         const nc = toDateKey(now);
         const np = computePrayerKey(now);
         const changed = (activePrayerKey && np !== activePrayerKey) || (activeCalKey && nc !== activeCalKey);
@@ -2307,7 +2670,7 @@
       }
 
       /* =================================================================
-         KALKULASI PROGRES PRAYER
+         KALKULASI STATISTIK HARIAN & RENTANG
          ================================================================= */
       function calcPrayerStats(day) {
         let wajib = 0, sunnah = 0, mengaji = 0;
@@ -2326,8 +2689,103 @@
         return { tahajud, wajib, sunnah, mengaji, bljDone, bljLen: day.belajarAgama.length, done, total, pct: Math.round((done / total) * 100) };
       }
 
+      function calcSportStats(day) {
+        const puCnt = day.sports.pushups.length;
+        const puReps = day.sports.pushups.reduce((a, b) => a + b.reps, 0);
+        const plCnt = day.sports.planks.length;
+        const plSec = day.sports.planks.reduce((a, b) => a + b.seconds, 0);
+        return { puCnt, puReps, plCnt, plSec, totalSessions: puCnt + plCnt };
+      }
+
+      function getMoneyMapByDate() {
+        const map = Object.create(null);
+        state.moneyTransactions.forEach((t) => {
+          if (!map[t.date]) map[t.date] = { income: 0, expense: 0, count: 0 };
+          if (t.type === 'income') map[t.date].income += t.amount;
+          else map[t.date].expense += t.amount;
+          map[t.date].count += 1;
+        });
+        return map;
+      }
+
+      function calcDayFull(dateKey, moneyMap) {
+        const day = peekDay(dateKey);
+        const p = calcPrayerStats(day);
+        const s = calcSportStats(day);
+        const m = (moneyMap && moneyMap[dateKey]) ? moneyMap[dateKey] : { income: 0, expense: 0, count: 0 };
+        const net = m.income - m.expense;
+        const hasActivity = p.done > 0 || s.totalSessions > 0 || m.count > 0;
+        return { key: dateKey, day, p, s, m, net, hasActivity };
+      }
+
+      function calcRangeAggregate(endKey, len, moneyMap) {
+        const rows = [];
+        for (let i = len - 1; i >= 0; i--) {
+          rows.push(calcDayFull(addDays(endKey, -i), moneyMap));
+        }
+        const agg = {
+          len,
+          rows,
+          pPctSum: 0, pDaysFullWajib: 0, pTahajud: 0, pWajib: 0, pSunnah: 0, pMengaji: 0, pBljDone: 0, pBljLen: 0, pBljDays: 0,
+          perPrayer: { subuh: 0, dzuhur: 0, ashar: 0, maghrib: 0, isya: 0 },
+          sPuReps: 0, sPuCnt: 0, sPlSec: 0, sPlCnt: 0, sTotalSessions: 0, sActiveDays: 0,
+          mIncome: 0, mExpense: 0, mNet: 0, mCount: 0
+        };
+        rows.forEach((r) => {
+          agg.pPctSum += r.p.pct;
+          if (r.p.wajib === 5) agg.pDaysFullWajib += 1;
+          agg.pTahajud += r.p.tahajud;
+          agg.pWajib += r.p.wajib;
+          agg.pSunnah += r.p.sunnah;
+          agg.pMengaji += r.p.mengaji;
+          agg.pBljDone += r.p.bljDone;
+          agg.pBljLen += r.p.bljLen;
+          if (r.p.bljDone > 0) agg.pBljDays += 1;
+          PRAYERS.forEach((pr) => { if (r.day.prayers[pr.id].wajib) agg.perPrayer[pr.id] += 1; });
+
+          agg.sPuReps += r.s.puReps;
+          agg.sPuCnt += r.s.puCnt;
+          agg.sPlSec += r.s.plSec;
+          agg.sPlCnt += r.s.plCnt;
+          agg.sTotalSessions += r.s.totalSessions;
+          if (r.s.totalSessions > 0) agg.sActiveDays += 1;
+
+          agg.mIncome += r.m.income;
+          agg.mExpense += r.m.expense;
+          agg.mCount += r.m.count;
+        });
+        agg.pAvgPct = Math.round(agg.pPctSum / len);
+        agg.mNet = agg.mIncome - agg.mExpense;
+        agg.mAvgOutPerDay = Math.round(agg.mExpense / len);
+        return agg;
+      }
+
+      function renderConsistencyList(containerId, agg) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const n = agg.len;
+        const items = [
+          { label: 'Tahajud', count: agg.pTahajud },
+          ...PRAYERS.map((p) => ({ label: p.name, count: agg.perPrayer[p.id] })),
+          { label: 'Mengaji (hari aktif)', count: agg.rows.filter((r) => r.p.mengaji > 0).length },
+          { label: 'Belajar Agama (hari aktif)', count: agg.pBljDays }
+        ];
+        el.innerHTML = items.map((it) => {
+          const pct = Math.round((it.count / n) * 100);
+          return `
+            <div class="cons-item">
+              <div class="cons-head">
+                <span>${escapeHtml(it.label)}</span>
+                <span class="tabular" style="color:var(--azure-dark);">${it.count}/${n} hari (${pct}%)</span>
+              </div>
+              <div class="cons-track"><div class="cons-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
       /* =================================================================
-         RENDER BERANDA (Ringkasan Murni)
+         RENDER BERANDA & PANEL RINGKASAN / PERBANDINGAN
          ================================================================= */
       function renderBeranda() {
         document.getElementById('beranda-date').textContent = formatDateFull(activeCalKey);
@@ -2336,6 +2794,7 @@
         // Kartu Prayer
         const pDay = getDay(activePrayerKey);
         const ps = calcPrayerStats(pDay);
+        const pYest = calcPrayerStats(peekDay(addDays(activePrayerKey, -1)));
         document.getElementById('dash-prayer-pct').textContent = `${ps.pct}%`;
         document.getElementById('dash-prayer-count').textContent = `${ps.done} / ${ps.total}`;
         document.getElementById('dash-prayer-bar').style.width = `${ps.pct}%`;
@@ -2345,24 +2804,37 @@
           <span class="badge tabular">Mengaji: ${ps.mengaji}/5</span>
           <span class="badge tabular">Belajar: ${ps.bljDone}/${ps.bljLen}</span>
         `;
+        document.getElementById('dash-prayer-cmp').innerHTML = `<span>vs kemarin:</span> ${deltaPill(ps.pct - pYest.pct, '%')}`;
 
         // Kartu Olahraga
         const cDay = getDay(activeCalKey);
-        const puReps = cDay.sports.pushups.reduce((a, b) => a + b.reps, 0);
-        const plSec = cDay.sports.planks.reduce((a, b) => a + b.seconds, 0);
-        const sessCnt = cDay.sports.pushups.length + cDay.sports.planks.length;
-        document.getElementById('dash-sport-sessions').textContent = `${sessCnt} sesi`;
-        document.getElementById('dash-sport-pushup').textContent = `${puReps} rep`;
-        document.getElementById('dash-sport-plank').textContent = fmtMMSS(plSec);
+        const ss = calcSportStats(cDay);
+        const sYest = calcSportStats(peekDay(addDays(activeCalKey, -1)));
+        document.getElementById('dash-sport-sessions').textContent = `${ss.totalSessions} sesi`;
+        document.getElementById('dash-sport-pushup').textContent = `${ss.puReps} rep`;
+        document.getElementById('dash-sport-plank').textContent = fmtMMSS(ss.plSec);
         const times = [...cDay.sports.pushups, ...cDay.sports.planks].map((x) => x.time).filter(Boolean).sort();
         document.getElementById('dash-sport-last').textContent = times.length ? `Sesi terakhir pukul ${times[times.length - 1]}` : 'Belum ada sesi hari ini';
+        document.getElementById('dash-sport-cmp').innerHTML = `<span>vs kemarin:</span> ${deltaPill(ss.puReps - sYest.puReps, ' rep')} ${deltaPill(ss.plSec - sYest.plSec, 'd')}`;
 
         // Kartu AZ Money
         const mPref = activeCalKey.slice(0, 7);
-        let allIn = 0, allOut = 0, mIn = 0, mOut = 0;
+        const prevDateObj = parseDateKey(activeCalKey);
+        prevDateObj.setDate(1);
+        prevDateObj.setMonth(prevDateObj.getMonth() - 1);
+        const prevMPref = toDateKey(prevDateObj).slice(0, 7);
+
+        let allIn = 0, allOut = 0, mIn = 0, mOut = 0, pmIn = 0, pmOut = 0;
         state.moneyTransactions.forEach((tx) => {
-          if (tx.type === 'income') { allIn += tx.amount; if (tx.date.startsWith(mPref)) mIn += tx.amount; }
-          else { allOut += tx.amount; if (tx.date.startsWith(mPref)) mOut += tx.amount; }
+          if (tx.type === 'income') {
+            allIn += tx.amount;
+            if (tx.date.startsWith(mPref)) mIn += tx.amount;
+            if (tx.date.startsWith(prevMPref)) pmIn += tx.amount;
+          } else {
+            allOut += tx.amount;
+            if (tx.date.startsWith(mPref)) mOut += tx.amount;
+            if (tx.date.startsWith(prevMPref)) pmOut += tx.amount;
+          }
         });
         const bal = allIn - allOut;
         const balEl = document.getElementById('dash-money-balance');
@@ -2373,23 +2845,220 @@
         const tot = mIn + mOut;
         document.getElementById('dash-money-ratio-in').style.width = `${tot ? Math.round((mIn / tot) * 100) : 50}%`;
         document.getElementById('dash-money-ratio-out').style.width = `${tot ? 100 - Math.round((mIn / tot) * 100) : 50}%`;
+        document.getElementById('dash-money-cmp').innerHTML = `<span>Bersih vs bln lalu:</span> ${deltaPill((mIn - mOut) - (pmIn - pmOut), '', { formatVal: fmtRp })}`;
 
-        // Mini Strip 7 Hari
-        const mini = document.getElementById('beranda-mini-7');
-        mini.innerHTML = '';
-        for (let i = 6; i >= 0; i--) {
-          const k = addDays(activePrayerKey, -i);
-          const s = calcPrayerStats(state.days[k] ? normalizeDay(state.days[k]) : emptyDay());
-          const d = parseDateKey(k);
-          const col = document.createElement('div');
-          col.className = 'mini-7-col';
-          col.innerHTML = `<span class="chart-val tabular">${s.pct}%</span><div class="mini-7-track"><div class="mini-7-fill" style="height:${s.pct}%;"></div></div><span class="chart-lbl">${DAY_SHORT[d.getDay()]}</span>`;
-          mini.appendChild(col);
+        renderCompareSection();
+      }
+
+      function renderCompareSection() {
+        const moneyMap = getMoneyMapByDate();
+        const curEnd = cmpMod === 'prayer' ? activePrayerKey : activeCalKey;
+        const cur = calcRangeAggregate(curEnd, cmpRange, moneyMap);
+        const prev = calcRangeAggregate(addDays(curEnd, -cmpRange), cmpRange, moneyMap);
+
+        document.getElementById('cmp-window-label').textContent = `Membandingkan ${cmpRange} hari terakhir vs ${cmpRange} hari sebelumnya`;
+
+        // 1. KPI Comparison Grid
+        const kpiWrap = document.getElementById('cmp-kpi-wrap');
+        if (cmpMod === 'all') {
+          kpiWrap.innerHTML = `<div class="cmp-kpi-grid cols-5">
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Rata-rata Prayer</div><div class="cmp-kpi-val tabular">${cur.pAvgPct}%</div><div class="cmp-kpi-foot"><span>Sblm: ${prev.pAvgPct}%</span>${deltaPill(cur.pAvgPct - prev.pAvgPct, '%')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Hari Wajib 5/5</div><div class="cmp-kpi-val tabular">${cur.pDaysFullWajib}/${cmpRange} hr</div><div class="cmp-kpi-foot"><span>Sblm: ${prev.pDaysFullWajib}</span>${deltaPill(cur.pDaysFullWajib - prev.pDaysFullWajib, ' hr')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Total Push Up</div><div class="cmp-kpi-val tabular">${cur.sPuReps} rep</div><div class="cmp-kpi-foot"><span>Sblm: ${prev.sPuReps}</span>${deltaPill(cur.sPuReps - prev.sPuReps, ' rep')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Total Plank</div><div class="cmp-kpi-val tabular">${fmtMMSS(cur.sPlSec)}</div><div class="cmp-kpi-foot"><span>Sblm: ${fmtMMSS(prev.sPlSec)}</span>${deltaPill(cur.sPlSec - prev.sPlSec, 'd')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Arus Kas Bersih</div><div class="cmp-kpi-val tabular" style="color:${cur.mNet >= 0 ? 'var(--in-text)' : 'var(--out-text)'};">${fmtRp(cur.mNet)}</div><div class="cmp-kpi-foot">${deltaPill(cur.mNet - prev.mNet, '', { formatVal: fmtRp })}</div></div>
+          </div>`;
+        } else if (cmpMod === 'prayer') {
+          kpiWrap.innerHTML = `<div class="cmp-kpi-grid cols-6">
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Rata-rata Progres</div><div class="cmp-kpi-val tabular">${cur.pAvgPct}%</div><div class="cmp-kpi-foot">${deltaPill(cur.pAvgPct - prev.pAvgPct, '%')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Sholat Wajib</div><div class="cmp-kpi-val tabular">${cur.pWajib}/${cmpRange * 5}</div><div class="cmp-kpi-foot">${deltaPill(cur.pWajib - prev.pWajib, '')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Sunnah</div><div class="cmp-kpi-val tabular">${cur.pSunnah}/${cmpRange * 10}</div><div class="cmp-kpi-foot">${deltaPill(cur.pSunnah - prev.pSunnah, '')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Mengaji</div><div class="cmp-kpi-val tabular">${cur.pMengaji}/${cmpRange * 5}</div><div class="cmp-kpi-foot">${deltaPill(cur.pMengaji - prev.pMengaji, '')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Tahajud</div><div class="cmp-kpi-val tabular">${cur.pTahajud}/${cmpRange} hr</div><div class="cmp-kpi-foot">${deltaPill(cur.pTahajud - prev.pTahajud, ' hr')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Belajar Agama</div><div class="cmp-kpi-val tabular">${cur.pBljDone} selesai</div><div class="cmp-kpi-foot">${deltaPill(cur.pBljDone - prev.pBljDone, '')}</div></div>
+          </div>`;
+        } else if (cmpMod === 'olahraga') {
+          kpiWrap.innerHTML = `<div class="cmp-kpi-grid">
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Total Push Up</div><div class="cmp-kpi-val tabular">${cur.sPuReps} rep</div><div class="cmp-kpi-foot"><span>Sblm: ${prev.sPuReps}</span>${deltaPill(cur.sPuReps - prev.sPuReps, ' rep')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Total Plank</div><div class="cmp-kpi-val tabular">${fmtMMSS(cur.sPlSec)}</div><div class="cmp-kpi-foot"><span>Sblm: ${fmtMMSS(prev.sPlSec)}</span>${deltaPill(cur.sPlSec - prev.sPlSec, 'd')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Hari Aktif</div><div class="cmp-kpi-val tabular">${cur.sActiveDays}/${cmpRange} hr</div><div class="cmp-kpi-foot"><span>Sblm: ${prev.sActiveDays}</span>${deltaPill(cur.sActiveDays - prev.sActiveDays, ' hr')}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Total Sesi</div><div class="cmp-kpi-val tabular">${cur.sTotalSessions} sesi</div><div class="cmp-kpi-foot"><span>Sblm: ${prev.sTotalSessions}</span>${deltaPill(cur.sTotalSessions - prev.sTotalSessions, ' sesi')}</div></div>
+          </div>`;
+        } else {
+          kpiWrap.innerHTML = `<div class="cmp-kpi-grid">
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Total Pemasukan</div><div class="cmp-kpi-val tabular" style="color:var(--in-text);">${fmtRp(cur.mIncome)}</div><div class="cmp-kpi-foot">${deltaPill(cur.mIncome - prev.mIncome, '', { formatVal: fmtRp })}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Total Pengeluaran</div><div class="cmp-kpi-val tabular" style="color:var(--out-text);">${fmtRp(cur.mExpense)}</div><div class="cmp-kpi-foot">${deltaPill(cur.mExpense - prev.mExpense, '', { invert: true, formatVal: fmtRp })}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Saldo Bersih</div><div class="cmp-kpi-val tabular" style="color:${cur.mNet >= 0 ? 'var(--in-text)' : 'var(--out-text)'};">${fmtRp(cur.mNet)}</div><div class="cmp-kpi-foot">${deltaPill(cur.mNet - prev.mNet, '', { formatVal: fmtRp })}</div></div>
+            <div class="cmp-kpi-card"><div class="cmp-kpi-label">Rata-rata Keluar/Hari</div><div class="cmp-kpi-val tabular">${fmtRp(cur.mAvgOutPerDay)}</div><div class="cmp-kpi-foot">${deltaPill(cur.mAvgOutPerDay - prev.mAvgOutPerDay, '', { invert: true, formatVal: fmtRp })}</div></div>
+          </div>`;
         }
+
+        // 2. Visual Chart
+        const chartTitle = document.getElementById('cmp-chart-title');
+        const chartBars = document.getElementById('cmp-chart-bars');
+        const chartLegend = document.getElementById('cmp-chart-legend');
+
+        if (cmpMod === 'all' || cmpMod === 'prayer') {
+          chartTitle.textContent = `Grafik Progres Prayer Harian (${cmpRange} Hari)`;
+          chartBars.innerHTML = cur.rows.map((r) => {
+            const d = parseDateKey(r.key);
+            return `<div class="chart-col" title="${formatDateFull(r.key)}: ${r.p.pct}%">
+              <span class="chart-val tabular">${r.p.pct}%</span>
+              <div class="chart-track"><div class="chart-fill" style="height:${r.p.pct}%;"></div></div>
+              <span class="chart-lbl">${DAY_SHORT[d.getDay()]}<br>${d.getDate()}</span>
+            </div>`;
+          }).join('');
+          chartLegend.innerHTML = `<span><span class="legend-dot" style="background:var(--azure);"></span>Skor Harian Prayer (%)</span>`;
+        } else if (cmpMod === 'olahraga') {
+          chartTitle.textContent = `Grafik Push Up & Plank (${cmpRange} Hari)`;
+          const maxPu = Math.max(1, ...cur.rows.map((r) => r.s.puReps));
+          const maxPl = Math.max(1, ...cur.rows.map((r) => r.s.plSec));
+          chartBars.innerHTML = cur.rows.map((r) => {
+            const d = parseDateKey(r.key);
+            const hPu = Math.round((r.s.puReps / maxPu) * 100);
+            const hPl = Math.round((r.s.plSec / maxPl) * 100);
+            return `<div class="chart-col" title="${formatDateFull(r.key)} — Push Up: ${r.s.puReps} rep, Plank: ${fmtMMSS(r.s.plSec)}">
+              <span class="chart-val tabular">${r.s.puReps}/${r.s.plSec}d</span>
+              <div class="dual-bar-track">
+                <div class="dual-bar pu" style="height:${r.s.puReps ? Math.max(6, hPu) : 2}%;"></div>
+                <div class="dual-bar pl" style="height:${r.s.plSec ? Math.max(6, hPl) : 2}%;"></div>
+              </div>
+              <span class="chart-lbl">${DAY_SHORT[d.getDay()]}<br>${d.getDate()}</span>
+            </div>`;
+          }).join('');
+          chartLegend.innerHTML = `<span><span class="legend-dot" style="background:var(--azure);"></span>Push Up (rep)</span><span><span class="legend-dot" style="background:var(--sky);"></span>Plank (detik)</span>`;
+        } else {
+          chartTitle.textContent = `Grafik Arus Kas Masuk vs Keluar (${cmpRange} Hari)`;
+          const maxM = Math.max(1, ...cur.rows.map((r) => Math.max(r.m.income, r.m.expense)));
+          chartBars.innerHTML = cur.rows.map((r) => {
+            const d = parseDateKey(r.key);
+            const hIn = Math.round((r.m.income / maxM) * 100);
+            const hOut = Math.round((r.m.expense / maxM) * 100);
+            return `<div class="chart-col" title="${formatDateFull(r.key)} — Masuk: ${fmtRp(r.m.income)}, Keluar: ${fmtRp(r.m.expense)}">
+              <div class="dual-bar-track">
+                <div class="dual-bar in" style="height:${r.m.income ? Math.max(6, hIn) : 2}%;"></div>
+                <div class="dual-bar out" style="height:${r.m.expense ? Math.max(6, hOut) : 2}%;"></div>
+              </div>
+              <span class="chart-lbl">${DAY_SHORT[d.getDay()]}<br>${d.getDate()}</span>
+            </div>`;
+          }).join('');
+          chartLegend.innerHTML = `<span><span class="legend-dot" style="background:var(--in-bar);"></span>Pemasukan</span><span><span class="legend-dot" style="background:var(--out-bar);"></span>Pengeluaran</span>`;
+        }
+
+        // 3. Konsistensi Ibadah
+        const consWrap = document.getElementById('cmp-prayer-cons-wrap');
+        if (cmpMod === 'all' || cmpMod === 'prayer') {
+          consWrap.classList.remove('is-hidden');
+          document.getElementById('cmp-cons-badge').textContent = `${cmpRange} hari`;
+          renderConsistencyList('cmp-cons-grid', cur);
+        } else {
+          consWrap.classList.add('is-hidden');
+        }
+
+        // 4. Tabel Perbandingan Harian Detail
+        const tblWrap = document.getElementById('cmp-daily-table-wrap');
+        const listDesc = [...cur.rows].reverse();
+        const visibleRows = cmpHideEmpty ? listDesc.filter((r) => {
+          if (cmpMod === 'prayer') return r.p.done > 0;
+          if (cmpMod === 'olahraga') return r.s.totalSessions > 0;
+          if (cmpMod === 'money') return r.m.count > 0;
+          return r.hasActivity;
+        }) : listDesc;
+
+        let thead = '', tbody = '', tfoot = '';
+        if (cmpMod === 'all') {
+          thead = '<tr><th>Tanggal</th><th class="num">Prayer %</th><th class="ctr">Wajib</th><th class="num">Push Up</th><th class="num">Plank</th><th class="num">Masuk</th><th class="num">Keluar</th><th class="num">Bersih</th></tr>';
+          tbody = visibleRows.length ? visibleRows.map((r) => {
+            const cls = r.key === activeCalKey ? 'is-clickable is-today' : 'is-clickable';
+            return `<tr class="${cls}" data-pick-date="${r.key}"><td><strong>${formatDateMini(r.key)}</strong></td><td class="num">${r.p.pct}%</td><td class="ctr">${r.p.wajib}/5</td><td class="num">${r.s.puReps} rep</td><td class="num">${fmtMMSS(r.s.plSec)}</td><td class="num" style="color:var(--in-text);">${fmtRp(r.m.income)}</td><td class="num" style="color:var(--out-text);">${fmtRp(r.m.expense)}</td><td class="num" style="font-weight:700; color:${r.net >= 0 ? 'var(--in-text)' : 'var(--out-text)'};">${fmtRp(r.net)}</td></tr>`;
+          }).join('') : '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:18px;">Belum ada aktivitas pada rentang ini.</td></tr>';
+          tfoot = `<tr><td>Total / Rata-rata (${cmpRange} hr)</td><td class="num">${cur.pAvgPct}%</td><td class="ctr">${cur.pWajib}/${cmpRange * 5}</td><td class="num">${cur.sPuReps} rep</td><td class="num">${fmtMMSS(cur.sPlSec)}</td><td class="num">${fmtRp(cur.mIncome)}</td><td class="num">${fmtRp(cur.mExpense)}</td><td class="num">${fmtRp(cur.mNet)}</td></tr>`;
+        } else if (cmpMod === 'prayer') {
+          thead = '<tr><th>Tanggal</th><th class="ctr">Tahajud</th><th class="ctr">Wajib</th><th class="ctr">Sunnah</th><th class="ctr">Mengaji</th><th class="ctr">Belajar</th><th class="num">Total %</th><th class="num">vs H-1</th></tr>';
+          tbody = visibleRows.length ? visibleRows.map((r) => {
+            const prevDayP = calcPrayerStats(peekDay(addDays(r.key, -1)));
+            const cls = r.key === activePrayerKey ? 'is-clickable is-today' : 'is-clickable';
+            return `<tr class="${cls}" data-pick-date="${r.key}"><td><strong>${formatDateMini(r.key)}</strong></td><td class="ctr">${r.p.tahajud ? '✓' : '—'}</td><td class="ctr">${r.p.wajib}/5</td><td class="ctr">${r.p.sunnah}/10</td><td class="ctr">${r.p.mengaji}/5</td><td class="ctr">${r.p.bljDone}/${r.p.bljLen}</td><td class="num"><strong>${r.p.pct}%</strong></td><td class="num">${deltaPill(r.p.pct - prevDayP.pct, '%')}</td></tr>`;
+          }).join('') : '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:18px;">Belum ada catatan ibadah pada rentang ini.</td></tr>';
+          tfoot = `<tr><td>Total / Rata-rata (${cmpRange} hr)</td><td class="ctr">${cur.pTahajud}/${cmpRange}</td><td class="ctr">${cur.pWajib}/${cmpRange * 5}</td><td class="ctr">${cur.pSunnah}/${cmpRange * 10}</td><td class="ctr">${cur.pMengaji}/${cmpRange * 5}</td><td class="ctr">${cur.pBljDone}</td><td class="num">${cur.pAvgPct}%</td><td class="num">${deltaPill(cur.pAvgPct - prev.pAvgPct, '%')}</td></tr>`;
+        } else if (cmpMod === 'olahraga') {
+          thead = '<tr><th>Tanggal</th><th class="num">Sesi PU</th><th class="num">Repetisi PU</th><th class="num">Sesi Plank</th><th class="num">Durasi Plank</th><th class="num">Total Sesi</th><th class="ctr">Status</th></tr>';
+          tbody = visibleRows.length ? visibleRows.map((r) => {
+            const cls = r.key === activeCalKey ? 'is-clickable is-today' : 'is-clickable';
+            const st = r.s.totalSessions > 0 ? '<span class="badge badge-in">Aktif</span>' : '<span class="badge badge-muted">Istirahat</span>';
+            return `<tr class="${cls}" data-pick-date="${r.key}"><td><strong>${formatDateMini(r.key)}</strong></td><td class="num">${r.s.puCnt}</td><td class="num"><strong>${r.s.puReps} rep</strong></td><td class="num">${r.s.plCnt}</td><td class="num"><strong>${fmtMMSS(r.s.plSec)}</strong></td><td class="num">${r.s.totalSessions}</td><td class="ctr">${st}</td></tr>`;
+          }).join('') : '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:18px;">Belum ada sesi olahraga pada rentang ini.</td></tr>';
+          tfoot = `<tr><td>Total (${cur.sActiveDays}/${cmpRange} hr aktif)</td><td class="num">${cur.sPuCnt}</td><td class="num">${cur.sPuReps} rep</td><td class="num">${cur.sPlCnt}</td><td class="num">${fmtMMSS(cur.sPlSec)}</td><td class="num">${cur.sTotalSessions}</td><td class="ctr">Rata ${Math.round(cur.sPuReps / cmpRange)} rep/hr</td></tr>`;
+        } else {
+          thead = '<tr><th>Tanggal</th><th class="num">Jml Tx</th><th class="num">Pemasukan</th><th class="num">Pengeluaran</th><th class="num">Bersih</th><th class="num">Keluar vs Rata</th></tr>';
+          tbody = visibleRows.length ? visibleRows.map((r) => {
+            const cls = r.key === activeCalKey ? 'is-clickable is-today' : 'is-clickable';
+            return `<tr class="${cls}" data-pick-date="${r.key}"><td><strong>${formatDateMini(r.key)}</strong></td><td class="num">${r.m.count}</td><td class="num" style="color:var(--in-text);">${fmtRp(r.m.income)}</td><td class="num" style="color:var(--out-text);">${fmtRp(r.m.expense)}</td><td class="num" style="font-weight:700; color:${r.net >= 0 ? 'var(--in-text)' : 'var(--out-text)'};">${fmtRp(r.net)}</td><td class="num">${deltaPill(r.m.expense - cur.mAvgOutPerDay, '', { invert: true, formatVal: fmtRp })}</td></tr>`;
+          }).join('') : '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:18px;">Belum ada transaksi pada rentang ini.</td></tr>';
+          tfoot = `<tr><td>Total (${cmpRange} hr)</td><td class="num">${cur.mCount}</td><td class="num">${fmtRp(cur.mIncome)}</td><td class="num">${fmtRp(cur.mExpense)}</td><td class="num">${fmtRp(cur.mNet)}</td><td class="num">Rata ${fmtRp(cur.mAvgOutPerDay)}/hr</td></tr>`;
+        }
+        tblWrap.innerHTML = `<table class="cmp-table"><thead>${thead}</thead><tbody>${tbody}</tbody><tfoot>${tfoot}</tfoot></table>`;
+
+        tblWrap.querySelectorAll('[data-pick-date]').forEach((tr) => {
+          tr.addEventListener('click', () => {
+            const k = tr.dataset.pickDate;
+            if (!cmpDateA || (cmpDateA && cmpDateB && cmpDateA !== k)) {
+              cmpDateB = cmpDateA || addDays(activeCalKey, -1);
+              cmpDateA = k;
+            }
+            document.getElementById('cmp-date-a').value = cmpDateA;
+            document.getElementById('cmp-date-b').value = cmpDateB;
+            renderTwoDateCompare(moneyMap);
+            showToast(`Menampilkan perbandingan ${formatDateShort(cmpDateA)} vs ${formatDateShort(cmpDateB)}.`);
+          });
+        });
+
+        renderTwoDateCompare(moneyMap);
+      }
+
+      function renderTwoDateCompare(moneyMapInput) {
+        const moneyMap = moneyMapInput || getMoneyMapByDate();
+        const aKey = cmpDateA || activeCalKey;
+        const bKey = cmpDateB || addDays(activeCalKey, -1);
+        const A = calcDayFull(aKey, moneyMap);
+        const B = calcDayFull(bKey, moneyMap);
+
+        const wrap = document.getElementById('cmp-two-date-wrap');
+        wrap.innerHTML = `
+          <table class="cmp-table" style="min-width:500px;">
+            <thead>
+              <tr>
+                <th>Metrik</th>
+                <th class="num">A: ${formatDateMini(aKey)}</th>
+                <th class="num">B: ${formatDateMini(bKey)}</th>
+                <th class="num">Selisih (A − B)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-group"><td colspan="4">Prayer</td></tr>
+              <tr><td>Total Progres</td><td class="num"><strong>${A.p.pct}%</strong></td><td class="num">${B.p.pct}%</td><td class="num">${deltaPill(A.p.pct - B.p.pct, '%')}</td></tr>
+              <tr><td>Sholat Wajib</td><td class="num">${A.p.wajib}/5</td><td class="num">${B.p.wajib}/5</td><td class="num">${deltaPill(A.p.wajib - B.p.wajib, '')}</td></tr>
+              <tr><td>Sholat Sunnah</td><td class="num">${A.p.sunnah}/10</td><td class="num">${B.p.sunnah}/10</td><td class="num">${deltaPill(A.p.sunnah - B.p.sunnah, '')}</td></tr>
+              <tr><td>Mengaji</td><td class="num">${A.p.mengaji}/5</td><td class="num">${B.p.mengaji}/5</td><td class="num">${deltaPill(A.p.mengaji - B.p.mengaji, '')}</td></tr>
+              <tr><td>Tahajud</td><td class="num">${A.p.tahajud ? 'Ya' : 'Tidak'}</td><td class="num">${B.p.tahajud ? 'Ya' : 'Tidak'}</td><td class="num">${deltaPill(A.p.tahajud - B.p.tahajud, '')}</td></tr>
+              <tr><td>Belajar Agama</td><td class="num">${A.p.bljDone}/${A.p.bljLen}</td><td class="num">${B.p.bljDone}/${B.p.bljLen}</td><td class="num">${deltaPill(A.p.bljDone - B.p.bljDone, '')}</td></tr>
+              <tr class="row-group"><td colspan="4">Olahraga</td></tr>
+              <tr><td>Push Up (Repetisi)</td><td class="num"><strong>${A.s.puReps} rep</strong></td><td class="num">${B.s.puReps} rep</td><td class="num">${deltaPill(A.s.puReps - B.s.puReps, ' rep')}</td></tr>
+              <tr><td>Push Up (Sesi)</td><td class="num">${A.s.puCnt} sesi</td><td class="num">${B.s.puCnt} sesi</td><td class="num">${deltaPill(A.s.puCnt - B.s.puCnt, ' sesi')}</td></tr>
+              <tr><td>Plank (Durasi)</td><td class="num"><strong>${fmtMMSS(A.s.plSec)}</strong></td><td class="num">${fmtMMSS(B.s.plSec)}</td><td class="num">${deltaPill(A.s.plSec - B.s.plSec, 'd')}</td></tr>
+              <tr><td>Plank (Sesi)</td><td class="num">${A.s.plCnt} sesi</td><td class="num">${B.s.plCnt} sesi</td><td class="num">${deltaPill(A.s.plCnt - B.s.plCnt, ' sesi')}</td></tr>
+              <tr class="row-group"><td colspan="4">AZ Money</td></tr>
+              <tr><td>Pemasukan</td><td class="num" style="color:var(--in-text);">${fmtRp(A.m.income)}</td><td class="num" style="color:var(--in-text);">${fmtRp(B.m.income)}</td><td class="num">${deltaPill(A.m.income - B.m.income, '', { formatVal: fmtRp })}</td></tr>
+              <tr><td>Pengeluaran</td><td class="num" style="color:var(--out-text);">${fmtRp(A.m.expense)}</td><td class="num" style="color:var(--out-text);">${fmtRp(B.m.expense)}</td><td class="num">${deltaPill(A.m.expense - B.m.expense, '', { invert: true, formatVal: fmtRp })}</td></tr>
+              <tr><td>Arus Bersih</td><td class="num"><strong>${fmtRp(A.net)}</strong></td><td class="num">${fmtRp(B.net)}</td><td class="num">${deltaPill(A.net - B.net, '', { formatVal: fmtRp })}</td></tr>
+              <tr><td>Jumlah Transaksi</td><td class="num">${A.m.count} tx</td><td class="num">${B.m.count} tx</td><td class="num">${deltaPill(A.m.count - B.m.count, ' tx')}</td></tr>
+            </tbody>
+          </table>
+        `;
       }
 
       /* =================================================================
-         RENDER PRAYER
+         RENDER PRAYER (Dengan aturan Jum'at Dzuhur -> Jum'atan)
          ================================================================= */
       function renderPrayer() {
         const day = getDay(activePrayerKey);
@@ -2429,15 +3098,17 @@
         tc.querySelector('#p-tahajud-note').addEventListener('input', (e) => { day.tahajud.note = e.target.value; saveState(); });
         list.appendChild(tc);
 
-        // 5 Waktu Sholat
+        // 5 Waktu Sholat (Dzuhur -> Jum'atan khusus hari Jumat)
+        const isJumat = parseDateKey(activePrayerKey).getDay() === 5;
         PRAYERS.forEach((p) => {
           const e = day.prayers[p.id];
+          const displayName = (p.id === 'dzuhur' && isJumat) ? "Jum'atan" : p.name;
           const isDone = () => e.wajib && e.sunnahBefore && e.sunnahAfter && e.mengaji;
           const card = document.createElement('div');
           card.className = 'prayer-card' + (isDone() ? ' is-complete' : '');
           card.innerHTML = `
             <div class="prayer-card-top">
-              <label class="chk-label"><input type="checkbox" class="chk-input" data-f="wajib" ${e.wajib ? 'checked' : ''} /><span class="chk-box">${checkSvg()}</span><span class="chk-text">Sholat ${p.name}</span></label>
+              <label class="chk-label"><input type="checkbox" class="chk-input" data-f="wajib" ${e.wajib ? 'checked' : ''} /><span class="chk-box">${checkSvg()}</span><span class="chk-text">Sholat ${displayName}</span></label>
               <div class="time-inline">
                 <input type="time" class="input input-time" data-f="time" value="${escapeHtml(e.time)}" />
                 <button type="button" class="btn btn-sm btn-soft" data-f="now">Sekarang</button>
@@ -2452,7 +3123,7 @@
               </div>
             </div>
             <div class="mengaji-row ${e.mengaji ? 'is-checked' : ''}">
-              <label class="chk-label"><input type="checkbox" class="chk-input" data-f="mengaji" ${e.mengaji ? 'checked' : ''} /><span class="chk-box">${checkSvg()}</span><span class="chk-text" style="font-size:0.86rem;">Mengaji setelah ${p.name}</span></label>
+              <label class="chk-label"><input type="checkbox" class="chk-input" data-f="mengaji" ${e.mengaji ? 'checked' : ''} /><span class="chk-box">${checkSvg()}</span><span class="chk-text" style="font-size:0.86rem;">Mengaji setelah ${displayName}</span></label>
               <input type="text" class="input" data-f="mengajiNote" style="height:38px; font-size:0.84rem;" placeholder="QS. Al-Mulk 1-10 / Hal. 45" value="${escapeHtml(e.mengajiNote)}" />
             </div>
           `;
@@ -2469,7 +3140,7 @@
 
         renderBelajar();
         document.getElementById('daily-note').value = day.note;
-        renderPrayerChart7();
+        renderPrayerChartAndTable7();
       }
 
       function renderBelajar() {
@@ -2498,18 +3169,30 @@
         });
       }
 
-      function renderPrayerChart7() {
+      function renderPrayerChartAndTable7() {
+        const agg7 = calcRangeAggregate(activePrayerKey, 7, getMoneyMapByDate());
         const el = document.getElementById('prayer-chart-7');
-        el.innerHTML = '';
-        for (let i = 6; i >= 0; i--) {
-          const k = addDays(activePrayerKey, -i);
-          const s = calcPrayerStats(state.days[k] ? normalizeDay(state.days[k]) : emptyDay());
-          const d = parseDateKey(k);
-          const col = document.createElement('div');
-          col.className = 'chart-col';
-          col.innerHTML = `<span class="chart-val tabular">${s.pct}%</span><div class="chart-track"><div class="chart-fill" style="height:${s.pct}%;"></div></div><span class="chart-lbl">${DAY_SHORT[d.getDay()]}<br>${d.getDate()}</span>`;
-          el.appendChild(col);
-        }
+        el.innerHTML = agg7.rows.map((r) => {
+          const d = parseDateKey(r.key);
+          return `<div class="chart-col"><span class="chart-val tabular">${r.p.pct}%</span><div class="chart-track"><div class="chart-fill" style="height:${r.p.pct}%;"></div></div><span class="chart-lbl">${DAY_SHORT[d.getDay()]}<br>${d.getDate()}</span></div>`;
+        }).join('');
+
+        renderConsistencyList('prayer-cons-7', agg7);
+
+        const tblWrap = document.getElementById('prayer-table-7-wrap');
+        const desc = [...agg7.rows].reverse();
+        const rowsHtml = desc.map((r) => {
+          const d = parseDateKey(r.key);
+          const lbl = formatDateMini(r.key) + (d.getDay() === 5 ? ' <span class="badge" style="padding:1px 6px; font-size:0.65rem;">Jum</span>' : '');
+          return `<tr class="${r.key === activePrayerKey ? 'is-today' : ''}"><td><strong>${lbl}</strong></td><td class="ctr">${r.p.tahajud ? '✓' : '—'}</td><td class="ctr">${r.p.wajib}/5</td><td class="ctr">${r.p.sunnah}/10</td><td class="ctr">${r.p.mengaji}/5</td><td class="ctr">${r.p.bljDone}/${r.p.bljLen}</td><td class="num"><strong>${r.p.pct}%</strong></td></tr>`;
+        }).join('');
+        tblWrap.innerHTML = `
+          <table class="cmp-table" style="min-width:520px;">
+            <thead><tr><th>Tanggal</th><th class="ctr">Tahajud</th><th class="ctr">Wajib /5</th><th class="ctr">Sunnah /10</th><th class="ctr">Mengaji /5</th><th class="ctr">Belajar</th><th class="num">Total %</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot><tr><td>Total / Rata-rata (7 hr)</td><td class="ctr">${agg7.pTahajud}/7</td><td class="ctr">${agg7.pWajib}/35</td><td class="ctr">${agg7.pSunnah}/70</td><td class="ctr">${agg7.pMengaji}/35</td><td class="ctr">${agg7.pBljDone}</td><td class="num">${agg7.pAvgPct}%</td></tr></tfoot>
+          </table>
+        `;
       }
 
       function onPrayerChange() {
@@ -2525,7 +3208,7 @@
           <span class="badge tabular">Mengaji ${ps.mengaji}/5</span>
           <span class="badge tabular">Belajar ${ps.bljDone}/${ps.bljLen}</span>
         `;
-        renderPrayerChart7();
+        renderPrayerChartAndTable7();
         renderBeranda();
       }
 
@@ -2541,12 +3224,11 @@
       function renderOlahraga() {
         const day = getDay(activeCalKey);
         document.getElementById('sport-date-sub').textContent = formatDateFull(activeCalKey);
-        const puReps = day.sports.pushups.reduce((a, b) => a + b.reps, 0);
-        const plTot = day.sports.planks.reduce((a, b) => a + b.seconds, 0);
-        document.getElementById('sport-kpi-pu-reps').textContent = `${puReps} rep`;
-        document.getElementById('sport-kpi-pu-cnt').textContent = `${day.sports.pushups.length} sesi`;
-        document.getElementById('sport-kpi-pl-sec').textContent = fmtMMSS(plTot);
-        document.getElementById('sport-kpi-pl-cnt').textContent = `${day.sports.planks.length} sesi`;
+        const ss = calcSportStats(day);
+        document.getElementById('sport-kpi-pu-reps').textContent = `${ss.puReps} rep`;
+        document.getElementById('sport-kpi-pu-cnt').textContent = `${ss.puCnt} sesi`;
+        document.getElementById('sport-kpi-pl-sec').textContent = fmtMMSS(ss.plSec);
+        document.getElementById('sport-kpi-pl-cnt').textContent = `${ss.plCnt} sesi`;
 
         const renderSportList = (elId, arr, labelFn) => {
           const wrap = document.getElementById(elId);
@@ -2568,27 +3250,40 @@
         renderSportList('pu-list', day.sports.pushups, (s) => `${s.reps} repetisi`);
         renderSportList('pl-list', day.sports.planks, (s) => `${fmtMMSS(s.seconds)} (${s.seconds} dtk)`);
 
+        // Perbandingan 7 Hari Ini vs 7 Hari Sebelumnya
+        const mm = getMoneyMapByDate();
+        const cur7 = calcRangeAggregate(activeCalKey, 7, mm);
+        const prev7 = calcRangeAggregate(addDays(activeCalKey, -7), 7, mm);
+
+        document.getElementById('sport-cmp-kpi-wrap').innerHTML = `
+          <div class="cmp-kpi-card"><div class="cmp-kpi-label">Push Up (7 Hr)</div><div class="cmp-kpi-val tabular">${cur7.sPuReps} rep</div><div class="cmp-kpi-foot"><span>Sblm: ${prev7.sPuReps}</span>${deltaPill(cur7.sPuReps - prev7.sPuReps, ' rep')}</div></div>
+          <div class="cmp-kpi-card"><div class="cmp-kpi-label">Plank (7 Hr)</div><div class="cmp-kpi-val tabular">${fmtMMSS(cur7.sPlSec)}</div><div class="cmp-kpi-foot"><span>Sblm: ${fmtMMSS(prev7.sPlSec)}</span>${deltaPill(cur7.sPlSec - prev7.sPlSec, 'd')}</div></div>
+          <div class="cmp-kpi-card"><div class="cmp-kpi-label">Hari Aktif</div><div class="cmp-kpi-val tabular">${cur7.sActiveDays}/7 hr</div><div class="cmp-kpi-foot"><span>Sblm: ${prev7.sActiveDays}/7</span>${deltaPill(cur7.sActiveDays - prev7.sActiveDays, ' hr')}</div></div>
+          <div class="cmp-kpi-card"><div class="cmp-kpi-label">Total Sesi</div><div class="cmp-kpi-val tabular">${cur7.sTotalSessions} sesi</div><div class="cmp-kpi-foot"><span>Sblm: ${prev7.sTotalSessions}</span>${deltaPill(cur7.sTotalSessions - prev7.sTotalSessions, ' sesi')}</div></div>
+        `;
+
+        // Chart 7 Hari
         const chart = document.getElementById('sport-chart-7');
-        chart.innerHTML = '';
-        const vals = [];
-        for (let i = 6; i >= 0; i--) {
-          const k = addDays(activeCalKey, -i);
-          const d = state.days[k] ? normalizeDay(state.days[k]) : emptyDay();
-          const v = sportChartMetric === 'pushup' ? d.sports.pushups.reduce((a, b) => a + b.reps, 0) : d.sports.planks.reduce((a, b) => a + b.seconds, 0);
-          vals.push({ k, v });
-        }
+        const vals = cur7.rows.map((r) => ({ k: r.key, v: sportChartMetric === 'pushup' ? r.s.puReps : r.s.plSec }));
         const maxV = Math.max(1, ...vals.map((x) => x.v));
-        vals.forEach(({ k, v }) => {
+        chart.innerHTML = vals.map(({ k, v }) => {
           const d = parseDateKey(k);
-          const col = document.createElement('div');
-          col.className = 'chart-col';
-          col.innerHTML = `<span class="chart-val tabular">${v}${sportChartMetric === 'plank' ? 'd' : ''}</span><div class="chart-track"><div class="chart-fill" style="height:${Math.round((v / maxV) * 100)}%;"></div></div><span class="chart-lbl">${DAY_SHORT[d.getDay()]}<br>${d.getDate()}</span>`;
-          chart.appendChild(col);
-        });
+          return `<div class="chart-col"><span class="chart-val tabular">${v}${sportChartMetric === 'plank' ? 'd' : ''}</span><div class="chart-track"><div class="chart-fill" style="height:${Math.round((v / maxV) * 100)}%;"></div></div><span class="chart-lbl">${DAY_SHORT[d.getDay()]}<br>${d.getDate()}</span></div>`;
+        }).join('');
+
+        // Tabel Harian 7 Hari
+        const desc = [...cur7.rows].reverse();
+        document.getElementById('sport-table-7-wrap').innerHTML = `
+          <table class="cmp-table" style="min-width:500px;">
+            <thead><tr><th>Tanggal</th><th class="num">Sesi PU</th><th class="num">Repetisi PU</th><th class="num">Sesi Plank</th><th class="num">Durasi Plank</th><th class="num">Total Sesi</th></tr></thead>
+            <tbody>${desc.map((r) => `<tr class="${r.key === activeCalKey ? 'is-today' : ''}"><td><strong>${formatDateMini(r.key)}</strong></td><td class="num">${r.s.puCnt}</td><td class="num"><strong>${r.s.puReps} rep</strong></td><td class="num">${r.s.plCnt}</td><td class="num"><strong>${fmtMMSS(r.s.plSec)}</strong></td><td class="num">${r.s.totalSessions}</td></tr>`).join('')}</tbody>
+            <tfoot><tr><td>Total / Rata-rata (7 hr)</td><td class="num">${cur7.sPuCnt}</td><td class="num">${cur7.sPuReps} rep (${Math.round(cur7.sPuReps / 7)}/hr)</td><td class="num">${cur7.sPlCnt}</td><td class="num">${fmtMMSS(cur7.sPlSec)}</td><td class="num">${cur7.sTotalSessions}</td></tr></tfoot>
+          </table>
+        `;
       }
 
       /* =================================================================
-         RENDER AZ MONEY (Rapi, Bersih & Simetris)
+         RENDER AZ MONEY
          ================================================================= */
       function renderMoneyFormUI() {
         const isIn = moneyFormType === 'income';
@@ -2614,19 +3309,38 @@
         });
       }
 
-      function filterMoneyPeriod(list) {
+      function filterMoneyPeriod(list, period) {
         const today = activeCalKey;
         const mPref = today.slice(0, 7);
-        if (moneyPeriod === 'today') return list.filter((t) => t.date === today);
-        if (moneyPeriod === 'month') return list.filter((t) => t.date.startsWith(mPref));
+        if (period === 'today') return list.filter((t) => t.date === today);
+        if (period === 'month') return list.filter((t) => t.date.startsWith(mPref));
         return list;
       }
 
+      function getPrevMoneyList(list, period) {
+        if (period === 'today') {
+          const yKey = addDays(activeCalKey, -1);
+          return list.filter((t) => t.date === yKey);
+        }
+        if (period === 'month') {
+          const d = parseDateKey(activeCalKey);
+          d.setDate(1);
+          d.setMonth(d.getMonth() - 1);
+          const pmPref = toDateKey(d).slice(0, 7);
+          return list.filter((t) => t.date.startsWith(pmPref));
+        }
+        return [];
+      }
+
       function renderMoney() {
-        const pList = filterMoneyPeriod(state.moneyTransactions);
-        let pIn = 0, pOut = 0;
+        const pList = filterMoneyPeriod(state.moneyTransactions, moneyPeriod);
+        const prevList = getPrevMoneyList(state.moneyTransactions, moneyPeriod);
+
+        let pIn = 0, pOut = 0, prevIn = 0, prevOut = 0;
         pList.forEach((t) => { if (t.type === 'income') pIn += t.amount; else pOut += t.amount; });
+        prevList.forEach((t) => { if (t.type === 'income') prevIn += t.amount; else prevOut += t.amount; });
         const bal = pIn - pOut;
+        const prevBal = prevIn - prevOut;
 
         const balEl = document.getElementById('money-hero-balance');
         balEl.textContent = fmtRp(bal);
@@ -2638,22 +3352,73 @@
         document.getElementById('money-ratio-in').style.width = `${tot ? Math.round((pIn / tot) * 100) : 50}%`;
         document.getElementById('money-ratio-out').style.width = `${tot ? 100 - Math.round((pIn / tot) * 100) : 50}%`;
 
-        // Ringkasan Kategori
-        const catMap = {};
+        // Comparison badges on Hero Saldo
+        const deltasEl = document.getElementById('money-hero-deltas');
+        if (moneyPeriod === 'today') {
+          deltasEl.innerHTML = `<span>vs kemarin:</span> ${deltaPill(bal - prevBal, '', { formatVal: fmtRp })} <span style="margin-left:4px;">Keluar:</span> ${deltaPill(pOut - prevOut, '', { invert: true, formatVal: fmtRp })}`;
+        } else if (moneyPeriod === 'month') {
+          deltasEl.innerHTML = `<span>vs bulan lalu:</span> ${deltaPill(bal - prevBal, '', { formatVal: fmtRp })} <span style="margin-left:4px;">Keluar:</span> ${deltaPill(pOut - prevOut, '', { invert: true, formatVal: fmtRp })}`;
+        } else {
+          const months = new Set(pList.map((t) => t.date.slice(0, 7))).size;
+          const avgOutMonth = months ? Math.round(pOut / months) : 0;
+          deltasEl.innerHTML = `<span>Rata-rata keluar: <strong>${fmtRp(avgOutMonth)}/bln</strong> dari ${months || 0} bulan</span>`;
+        }
+
+        // Ringkasan Kategori Detail
+        const catMap = Object.create(null);
+        const prevCatMap = Object.create(null);
         let catSum = 0;
         pList.filter((t) => t.type === moneyCatTab).forEach((t) => {
-          catMap[t.category] = (catMap[t.category] || 0) + t.amount;
+          if (!catMap[t.category]) catMap[t.category] = { sum: 0, count: 0 };
+          catMap[t.category].sum += t.amount;
+          catMap[t.category].count += 1;
           catSum += t.amount;
         });
+        prevList.filter((t) => t.type === moneyCatTab).forEach((t) => {
+          prevCatMap[t.category] = (prevCatMap[t.category] || 0) + t.amount;
+        });
+
         const catWrap = document.getElementById('money-cat-list');
-        const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
-        if (!entries.length) {
+        const toggleWrap = document.getElementById('money-cat-toggle-wrap');
+        const allEntries = Object.entries(catMap).sort((a, b) => b[1].sum - a[1].sum);
+        const shownEntries = moneyCatShowAll ? allEntries : allEntries.slice(0, 5);
+
+        if (!allEntries.length) {
           catWrap.innerHTML = `<div class="card-sub" style="padding:6px 0;">Belum ada ${moneyCatTab === 'income' ? 'pemasukan' : 'pengeluaran'} di periode ini.</div>`;
+          toggleWrap.innerHTML = '';
         } else {
-          catWrap.innerHTML = entries.map(([name, val]) => {
-            const pct = catSum ? Math.round((val / catSum) * 100) : 0;
-            return `<div><div class="cat-top"><span>${escapeHtml(name)}</span><span class="tabular">${fmtRp(val)} <span style="color:var(--text-muted);">(${pct}%)</span></span></div><div class="cat-track"><div class="cat-fill ${moneyCatTab === 'income' ? 'in' : 'out'}" style="width:${pct}%;"></div></div></div>`;
+          catWrap.innerHTML = shownEntries.map(([name, info]) => {
+            const pct = catSum ? Math.round((info.sum / catSum) * 100) : 0;
+            const avg = Math.round(info.sum / info.count);
+            let dHtml = '';
+            if (moneyPeriod === 'today' || moneyPeriod === 'month') {
+              const pVal = prevCatMap[name] || 0;
+              dHtml = deltaPill(info.sum - pVal, '', { invert: moneyCatTab === 'expense', formatVal: fmtRp });
+            }
+            return `
+              <div class="cat-item">
+                <div class="cat-top">
+                  <span>${escapeHtml(name)}</span>
+                  <span class="tabular">${fmtRp(info.sum)} <span style="color:var(--text-muted);">(${pct}%)</span></span>
+                </div>
+                <div class="cat-track"><div class="cat-fill ${moneyCatTab === 'income' ? 'in' : 'out'}" style="width:${pct}%;"></div></div>
+                <div class="cat-meta">
+                  <span class="tabular">${info.count}x • rata-rata ${fmtRp(avg)}</span>
+                  ${dHtml}
+                </div>
+              </div>
+            `;
           }).join('');
+
+          if (allEntries.length > 5) {
+            toggleWrap.innerHTML = `<button type="button" class="btn btn-sm" id="btn-cat-toggle-all" style="width:100%;">${moneyCatShowAll ? 'Ringkas (Top 5)' : `Lihat semua kategori (${allEntries.length})`}</button>`;
+            document.getElementById('btn-cat-toggle-all').addEventListener('click', () => {
+              moneyCatShowAll = !moneyCatShowAll;
+              renderMoney();
+            });
+          } else {
+            toggleWrap.innerHTML = '';
+          }
         }
 
         // Riwayat Transaksi dikelompokkan per tanggal
@@ -2670,7 +3435,7 @@
           return;
         }
 
-        const groups = {};
+        const groups = Object.create(null);
         filtered.forEach((t) => { if (!groups[t.date]) groups[t.date] = []; groups[t.date].push(t); });
         hist.innerHTML = '';
 
@@ -2739,10 +3504,14 @@
         document.querySelectorAll('.nav-pill, .nav-mob-btn').forEach((el) => {
           el.classList.toggle('is-active', el.dataset.nav === currentRoute);
         });
-        if (pushHash && window.location.hash !== `#${currentRoute}`) {
-          window.location.hash = `#${currentRoute}`;
+        if (pushHash) {
+          try {
+            if (window.location.hash !== `#${currentRoute}`) {
+              window.location.hash = `#${currentRoute}`;
+            }
+          } catch (e) {}
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
       }
 
       /* =================================================================
@@ -2755,7 +3524,49 @@
           if (navEl && !e.target.closest('button.mini-del')) navigate(navEl.dataset.nav);
         });
         document.getElementById('brand-home').addEventListener('click', () => navigate('beranda'));
-        window.addEventListener('hashchange', () => navigate(window.location.hash.replace('#', '') || 'beranda', false));
+        window.addEventListener('hashchange', () => {
+          try { navigate(window.location.hash.replace('#', '') || 'beranda', false); } catch (e) {}
+        });
+
+        // Ringkasan & Perbandingan (Beranda)
+        document.getElementById('cmp-mod-seg').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-mod]');
+          if (!btn) return;
+          cmpMod = btn.dataset.mod;
+          document.querySelectorAll('#cmp-mod-seg .seg-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderCompareSection();
+        });
+        document.getElementById('cmp-range-seg').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-range]');
+          if (!btn) return;
+          cmpRange = parseInt(btn.dataset.range, 10) || 7;
+          document.querySelectorAll('#cmp-range-seg .seg-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderCompareSection();
+        });
+        document.getElementById('cmp-hide-empty').addEventListener('change', (e) => {
+          cmpHideEmpty = e.target.checked;
+          renderCompareSection();
+        });
+        document.getElementById('cmp-date-a').addEventListener('change', (e) => {
+          if (e.target.value) { cmpDateA = e.target.value; renderTwoDateCompare(); }
+        });
+        document.getElementById('cmp-date-b').addEventListener('change', (e) => {
+          if (e.target.value) { cmpDateB = e.target.value; renderTwoDateCompare(); }
+        });
+        document.getElementById('cmp-btn-today-yest').addEventListener('click', () => {
+          cmpDateA = activeCalKey;
+          cmpDateB = addDays(activeCalKey, -1);
+          document.getElementById('cmp-date-a').value = cmpDateA;
+          document.getElementById('cmp-date-b').value = cmpDateB;
+          renderTwoDateCompare();
+        });
+        document.getElementById('cmp-btn-today-7').addEventListener('click', () => {
+          cmpDateA = activeCalKey;
+          cmpDateB = addDays(activeCalKey, -7);
+          document.getElementById('cmp-date-a').value = cmpDateA;
+          document.getElementById('cmp-date-b').value = cmpDateB;
+          renderTwoDateCompare();
+        });
 
         // Belajar Agama
         document.getElementById('belajar-form').addEventListener('submit', (e) => {
@@ -2878,12 +3689,14 @@
 
         document.getElementById('cat-tab-out').addEventListener('click', () => {
           moneyCatTab = 'expense';
+          moneyCatShowAll = false;
           document.getElementById('cat-tab-out').classList.add('is-active');
           document.getElementById('cat-tab-in').classList.remove('is-active');
           renderMoney();
         });
         document.getElementById('cat-tab-in').addEventListener('click', () => {
           moneyCatTab = 'income';
+          moneyCatShowAll = false;
           document.getElementById('cat-tab-in').classList.add('is-active');
           document.getElementById('cat-tab-out').classList.remove('is-active');
           renderMoney();
@@ -2955,9 +3768,17 @@
             resetBox.innerHTML = `<div style="margin-bottom:8px;">Yakin ingin menghapus ${labels[kind]}?</div><div style="display:flex; gap:8px; justify-content:flex-end;"><button type="button" class="btn btn-sm" id="r-cancel">Batal</button><button type="button" class="btn btn-danger btn-sm" id="r-yes">Ya, Lanjutkan</button></div>`;
             resetBox.querySelector('#r-cancel').addEventListener('click', () => resetBox.classList.add('is-hidden'));
             resetBox.querySelector('#r-yes').addEventListener('click', () => {
-              if (kind === 'prayer') { const d = getDay(activePrayerKey); d.tahajud = { done: false, time: '', note: '' }; PRAYERS.forEach((p) => { d.prayers[p.id] = { wajib: false, time: '', sunnahBefore: false, sunnahAfter: false, mengaji: false, mengajiNote: '' }; }); d.belajarAgama = []; }
-              else if (kind === 'sport') { const d = getDay(activeCalKey); d.sports = { pushups: [], planks: [] }; }
-              else if (kind === 'money') { state.moneyTransactions = []; }
+              if (kind === 'prayer') {
+                const d = getDay(activePrayerKey);
+                d.tahajud = { done: false, time: '', note: '' };
+                PRAYERS.forEach((p) => { d.prayers[p.id] = { wajib: false, time: '', sunnahBefore: false, sunnahAfter: false, mengaji: false, mengajiNote: '' }; });
+                d.belajarAgama = [];
+              } else if (kind === 'sport') {
+                const d = getDay(activeCalKey);
+                d.sports = { pushups: [], planks: [] };
+              } else if (kind === 'money') {
+                state.moneyTransactions = [];
+              }
               saveState(); renderAll(); resetBox.classList.add('is-hidden'); showToast('Data berhasil direset.');
             });
           });
@@ -2971,16 +3792,23 @@
       const now = new Date();
       activeCalKey = toDateKey(now);
       activePrayerKey = computePrayerKey(now);
+      cmpDateA = activeCalKey;
+      cmpDateB = addDays(activeCalKey, -1);
 
       document.getElementById('pu-time').value = nowHHMM();
       document.getElementById('pl-time').value = nowHHMM();
       document.getElementById('tx-date').value = activeCalKey;
       document.getElementById('tx-time').value = nowHHMM();
+      document.getElementById('cmp-date-a').value = cmpDateA;
+      document.getElementById('cmp-date-b').value = cmpDateB;
 
       bindEvents();
       renderMoneyFormUI();
       renderAll();
-      navigate(window.location.hash.replace('#', '') || 'beranda', false);
+
+      let initialRoute = 'beranda';
+      try { initialRoute = window.location.hash.replace('#', '') || 'beranda'; } catch (e) {}
+      navigate(initialRoute, false);
       setInterval(checkRollover, 1000);
     })();
   </script>
@@ -2988,13 +3816,15 @@
   <!-- Registrasi Service Worker aman untuk GitHub Pages (HTTPS) & localhost -->
   <script>
     (function () {
-      const host = location.hostname;
-      const isLocal = host === 'localhost' || host === '127.0.0.1';
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || isLocal)) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
-      }
+      try {
+        const host = location.hostname;
+        const isLocal = host === 'localhost' || host === '127.0.0.1';
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || isLocal)) {
+          window.addEventListener('load', () => {
+            try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {}
+          });
+        }
+      } catch (e) {}
     })();
   </script>
 </body>
