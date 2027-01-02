@@ -1,4 +1,4 @@
-const CACHE_NAME = 'az-today-v2';
+const CACHE_NAME = 'az-today-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -29,3 +29,4 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))
   );
 });
+s
